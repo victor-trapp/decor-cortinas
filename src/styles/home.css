@@ -1,0 +1,524 @@
+/* Seções da página inicial (e peças reaproveitadas: encerramento, mapa). */
+
+.line {
+  display: block;
+}
+
+/* ---------- Nossa história ---------- */
+.history__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: start;
+}
+
+.history__text {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: var(--space-xl);
+  padding-top: var(--space-2xl);
+}
+
+.history__main {
+  grid-column: 7 / -1;
+  grid-row: 1;
+}
+
+.history__closing {
+  grid-column: 2 / span 9;
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (max-width: 60em) {
+  .history__text,
+  .history__main,
+  .history__closing {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .history__text {
+    padding-top: 0;
+  }
+
+  .history__closing {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Nossa estrutura (azul) ---------- */
+.structure__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+}
+
+.structure__head {
+  grid-column: 1 / span 9;
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.structure__subtitle {
+  color: var(--color-sand);
+}
+
+.structure__figure {
+  grid-column: 1 / span 8;
+}
+
+.structure__text {
+  grid-column: 9 / -1;
+  align-self: end;
+  color: var(--color-navy-muted);
+}
+
+.structure__statement {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: 1px solid var(--color-sand);
+}
+
+.structure__statement .statement {
+  grid-column: 1 / span 8;
+}
+
+.structure__closing {
+  grid-column: 9 / -1;
+  align-self: end;
+  max-width: 40ch;
+  color: var(--color-navy-muted);
+}
+
+@media (max-width: 60em) {
+  .structure__head,
+  .structure__figure,
+  .structure__text,
+  .structure__statement .statement,
+  .structure__closing {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Duas formas de trabalhar: tela dividida ---------- */
+.journeys {
+  padding-top: var(--section-gap);
+}
+
+.journeys__head {
+  padding-bottom: var(--space-3xl);
+}
+
+.journeys__split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3xs);
+  background: var(--color-paper);
+}
+
+.journey {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: clamp(560px, 86svh, 920px);
+  overflow: hidden;
+  background: var(--color-navy);
+}
+
+.journey__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.journey__media picture,
+.journey__media img {
+  width: 100%;
+  height: 100%;
+}
+
+.journey__media img {
+  object-fit: cover;
+  transition: transform 2s var(--ease-soft);
+}
+
+.journey::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    var(--color-scrim-dark) 0%,
+    var(--color-scrim-dark) 26%,
+    var(--color-scrim-dark-clear) 72%
+  );
+  transition: opacity var(--dur-long) var(--ease-out);
+}
+
+/* Fotos sob o texto: mesma troca de tinta do fundo azul. */
+.on-photo {
+  --color-ink: var(--color-navy-ink);
+  --color-ink-2: var(--color-navy-ink);
+  --color-muted: var(--color-navy-muted);
+  --color-rule-strong: var(--color-navy-muted);
+  --color-focus: var(--color-sand);
+  color: var(--color-navy-ink);
+}
+
+.journey__body {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-3xl) clamp(var(--space-lg), 5vw, var(--space-3xl))
+    clamp(var(--space-xl), 7vw, var(--space-3xl));
+}
+
+.journey__title {
+  font-size: var(--text-title-l);
+}
+
+.journey__text {
+  max-width: 46ch;
+}
+
+.journey__note {
+  max-width: 46ch;
+  color: var(--color-sand);
+}
+
+.journey__cta {
+  justify-self: start;
+  margin-top: var(--space-sm);
+}
+
+/* O painel inteiro é clicável: a área do link cobre .journey. O link não pode ser
+   `position: relative` nem `overflow: hidden`, senão a área fica presa ao tamanho do texto. */
+.journey__cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .journey:hover .journey__media img {
+    transform: scale(1.04);
+  }
+
+  .journey:hover .journey__cta .btn__label::after {
+    transform: scaleX(1);
+  }
+
+  .journey:hover .journey__cta .btn__icon {
+    transform: translateX(4px);
+  }
+}
+
+@media (max-width: 48em) {
+  .journeys__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .journey {
+    min-height: 78svh;
+  }
+
+  /* No celular o texto ocupa mais da foto: o véu sobe junto. */
+  .journey::before {
+    background: linear-gradient(
+      0deg,
+      var(--color-scrim-dark) 0%,
+      var(--color-scrim-dark) 52%,
+      var(--color-scrim-dark-clear) 92%
+    );
+  }
+}
+
+/* ---------- Portfólio (prévia) ---------- */
+.portfolio-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+}
+
+.portfolio-preview__title {
+  grid-column: 1 / span 6;
+}
+
+.portfolio-preview__intro {
+  grid-column: 8 / -1;
+  align-self: end;
+}
+
+.portfolio-preview__intro .btn {
+  justify-self: start;
+}
+
+.portfolio-preview__a {
+  grid-column: 1 / span 6;
+}
+
+.portfolio-preview__b {
+  grid-column: 7 / span 3;
+  margin-top: var(--space-4xl);
+}
+
+.portfolio-preview__c {
+  grid-column: 10 / span 3;
+  margin-top: var(--space-xl);
+}
+
+@media (max-width: 60em) {
+  .portfolio-preview__title,
+  .portfolio-preview__intro,
+  .portfolio-preview__a {
+    grid-column: 1 / -1;
+  }
+
+  .portfolio-preview__b {
+    grid-column: 1 / span 6;
+    margin-top: 0;
+  }
+
+  .portfolio-preview__c {
+    grid-column: 7 / -1;
+    margin-top: var(--space-2xl);
+  }
+}
+
+/* ---------- Onde estamos (azul) e mapa ---------- */
+.location__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: center;
+}
+
+.location__text {
+  grid-column: 1 / span 5;
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.location__note {
+  max-width: 44ch;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-sand);
+  color: var(--color-navy-muted);
+}
+
+.presence-map {
+  grid-column: 7 / -1;
+}
+
+.presence-map__canvas {
+  position: relative;
+}
+
+/* Os estados vizinhos passam do viewBox: a máscara corta na caixa e as bordas somem em degradê.
+   Os rótulos ficam fora dela, sempre nítidos. */
+.presence-map__shape {
+  mask-image:
+    linear-gradient(
+      180deg,
+      var(--color-scrim-clear) 0%,
+      var(--color-navy) 8%,
+      var(--color-navy) 94%,
+      var(--color-scrim-clear) 100%
+    ),
+    linear-gradient(
+      90deg,
+      var(--color-scrim-clear) 0%,
+      var(--color-navy) 6%,
+      var(--color-navy) 94%,
+      var(--color-scrim-clear) 100%
+    );
+  mask-composite: intersect;
+}
+
+.presence-map__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.presence-map__state {
+  fill: var(--color-navy-2);
+  fill-opacity: 0.35;
+  stroke: var(--color-navy-rule);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.presence-map__state.is-active {
+  fill: var(--color-map-active);
+  fill-opacity: 1;
+  stroke: var(--color-navy-muted);
+  stroke-width: 2;
+}
+
+.presence-map__arc {
+  fill: none;
+  stroke: var(--color-sand);
+  stroke-width: 2;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+}
+
+.presence-map__dot {
+  fill: var(--color-sand);
+}
+
+.presence-map__ring {
+  fill: none;
+  stroke: var(--color-sand);
+  stroke-width: 1.5;
+}
+
+.presence-map__label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-navy-ink);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.presence-map__label--hq {
+  transform: translate(var(--space-lg), -50%);
+  color: var(--color-sand);
+}
+
+@media (max-width: 60em) {
+  .location__text,
+  .presence-map {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Celular deitado: o mapa (quase quadrado) e os painéis cabem numa tela. */
+@media (orientation: landscape) and (max-height: 32em) {
+  .presence-map__canvas {
+    max-width: 88svh;
+    margin-inline: auto;
+  }
+
+  .journey {
+    min-height: 100svh;
+  }
+}
+
+@media (max-width: 40em) {
+  .presence-map__label {
+    font-size: var(--text-xs);
+  }
+
+  .presence-map__label--hq {
+    transform: translate(-60%, var(--space-md));
+  }
+}
+
+/* ---------- Encerramento com duas jornadas ---------- */
+.closing__head {
+  display: grid;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-3xl);
+}
+
+.closing__title {
+  max-width: 16ch;
+  font-size: var(--text-display-s);
+}
+
+.closing__paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.path-link {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-2xl);
+  min-height: 260px;
+  padding: var(--space-xl);
+  border-bottom: 1px solid var(--color-rule-strong);
+  color: var(--color-ink-2);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-long) var(--ease-soft),
+    color var(--dur-long) var(--ease-soft);
+}
+
+.path-link + .path-link {
+  border-inline-start: 1px solid var(--color-rule-strong);
+}
+
+@media (hover: hover) {
+  .path-link:hover {
+    background: var(--color-navy);
+    color: var(--color-navy-ink);
+  }
+}
+
+.path-link:active {
+  background: var(--color-navy);
+  color: var(--color-navy-ink);
+}
+
+.path-link:focus-visible {
+  outline-offset: -2px;
+}
+
+.path-link:active .path-link__title {
+  transform: translateY(1px);
+}
+
+.path-link__title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+}
+
+.path-link__audience {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.path-link__icon {
+  position: absolute;
+  right: var(--space-xl);
+  bottom: var(--space-xl);
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 48em) {
+  .closing__paths {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .path-link,
+  .path-link + .path-link {
+    min-height: 0;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-md);
+    border-inline-start: 0;
+  }
+
+  .path-link__icon {
+    right: var(--space-md);
+    bottom: var(--space-lg);
+    width: 26px;
+    height: 26px;
+  }
+}

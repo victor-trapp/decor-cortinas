@@ -1,0 +1,492 @@
+/* The Curtain Reveal e a abertura da página inicial.
+ *
+ * Como funciona: um script inline no <head> adiciona .intro-play ao <html> só na primeira visita da
+ * sessão à página inicial (e nunca com prefers-reduced-motion). Toda a sequência é CSS: começa no
+ * primeiro paint, não espera o JavaScript do React e não bloqueia nada (pointer-events: none).
+ * Sem JavaScript, .intro-play nunca existe e a página aparece pronta.
+ *
+ * Linha do tempo (desktop, cerca de 2,6 s):
+ *   0,10 a 0,55 s  logotipo surge na emenda das cortinas
+ *   0,70 a 1,00 s  logotipo some
+ *   0,70 a 2,40 s  o tecido azul abre
+ *   0,84 a 2,64 s  o voil vem atrás e deixa a luz entrar
+ *   1,40 a 2,90 s  título, depois texto, botões e navegação
+ *
+ * O que faz o movimento fluir: cada folha tem uma curva só, do começo ao fim. Correr (translate) e
+ * franzir (scaleX) usam a mesma duração e a mesma curva, então a borda nunca para no caminho. A barra
+ * atrasa em relação ao trilho (skewX) e assenta no fim.
+ */
+
+:root {
+  --fold: 74px;
+  --curtain-delay: 0.7s;
+  --curtain-dur: 1.7s;
+  --voil-lag: 0.14s;
+  --voil-dur: 1.8s;
+  --intro-text: 0.12s;
+}
+
+.intro-play {
+  --intro-text: 1.4s;
+}
+
+@media (max-width: 48em) {
+  :root {
+    --fold: 42px;
+    --curtain-delay: 0.55s;
+    --curtain-dur: 1.4s;
+    --voil-lag: 0.12s;
+    --voil-dur: 1.5s;
+  }
+
+  .intro-play {
+    --intro-text: 1.1s;
+  }
+}
+
+/* ---------- Cortina ---------- */
+.curtain {
+  display: none;
+}
+
+.intro-play .curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: block;
+  pointer-events: none;
+  animation: curtain-hide 1ms linear calc(var(--curtain-delay) + var(--voil-lag) + var(--voil-dur))
+    forwards;
+}
+
+.intro-skip .curtain {
+  opacity: 0;
+  transition: opacity var(--dur-cloth) var(--ease-soft);
+}
+
+/* Os três movimentos ficam no mesmo elemento, cada um na sua propriedade: correr (translate),
+   franzir (scale) e balançar (transform). Uma camada por folha, e nada é repintado.
+   O tecido passa 12vw da lateral da tela: quando a barra balança, não abre fresta no canto. */
+.curtain__panel {
+  --delay: var(--curtain-delay);
+  --dur: var(--curtain-dur);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(50.5% + 12vw);
+  will-change: translate, scale, transform;
+  animation:
+    curtain-run var(--dur) var(--ease-fabric) var(--delay) both,
+    curtain-gather var(--dur) var(--ease-fabric) var(--delay) both,
+    curtain-sway var(--dur) ease-in-out var(--delay) both;
+}
+
+/* --out aponta para fora da tela: -1 na folha esquerda, 1 na direita. */
+.curtain__panel--left {
+  --out: -1;
+  left: -12vw;
+  transform-origin: left top;
+}
+
+.curtain__panel--right {
+  --out: 1;
+  right: -12vw;
+  transform-origin: right top;
+}
+
+.curtain__panel--voil {
+  --delay: calc(var(--curtain-delay) + var(--voil-lag));
+  --dur: var(--voil-dur);
+}
+
+.curtain__panel--drape {
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-fold-shade) 0%,
+      transparent 7%,
+      transparent 86%,
+      var(--color-fold-shade) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      var(--color-shadow) calc(var(--fold) * 0.31),
+      transparent calc(var(--fold) * 0.63)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-fold-shade) 0,
+      var(--color-fold-mid) calc(var(--fold) * 0.22),
+      var(--color-fold-light) calc(var(--fold) * 0.46),
+      var(--color-fold-sheen) calc(var(--fold) * 0.54),
+      var(--color-fold-mid) calc(var(--fold) * 0.74),
+      var(--color-fold-shade) var(--fold)
+    ),
+    var(--color-navy);
+  box-shadow: 0 0 48px -6px var(--color-shadow);
+}
+
+/* Trama do tecido: ruído fino, pintado uma vez na camada. */
+.curtain__panel--drape::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6 0.06' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* A borda que encontra a outra folha. */
+.curtain__panel--drape::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--fold) * 0.5);
+  background: linear-gradient(
+    90deg,
+    var(--color-fold-mid),
+    var(--color-fold-sheen),
+    var(--color-fold-mid)
+  );
+}
+
+.curtain__panel--left::after {
+  right: 0;
+}
+
+.curtain__panel--right::after {
+  left: 0;
+}
+
+/* Voil: translúcido, dobras mais largas e macias. */
+.curtain__panel--voil {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-voil) 0,
+    var(--color-voil-light) calc(var(--fold) * 0.4),
+    var(--color-voil) calc(var(--fold) * 0.7),
+    var(--color-voil-shade) calc(var(--fold) * 1.05),
+    var(--color-voil) calc(var(--fold) * 1.3)
+  );
+}
+
+@keyframes curtain-run {
+  to {
+    translate: calc(var(--out) * 22vw) 0;
+  }
+}
+
+@keyframes curtain-gather {
+  to {
+    scale: 0.34 1;
+  }
+}
+
+@keyframes curtain-sway {
+  0% {
+    transform: none;
+  }
+  40% {
+    transform: skewX(calc(var(--out) * -4deg));
+  }
+  76% {
+    transform: skewX(calc(var(--out) * 1.6deg));
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* As duas pontas em hidden: sem interpolação de visibility, a camada some de fato no fim. */
+@keyframes curtain-hide {
+  from,
+  to {
+    visibility: hidden;
+  }
+}
+
+.curtain__mark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.curtain__mark img {
+  width: min(300px, 58vw);
+  height: auto;
+  animation: curtain-mark calc(var(--curtain-delay) + 0.25s) var(--ease-soft) 0.1s both;
+}
+
+@keyframes curtain-mark {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  45% {
+    opacity: 1;
+    transform: none;
+  }
+  68% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- Abertura ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(660px, 100svh);
+  overflow: clip;
+  background: var(--color-paper-3);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__media picture,
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero__media img {
+  object-fit: cover;
+  object-position: var(--pos, 60% 50%);
+}
+
+/* Começa quando o tecido já saiu quase todo: atrás dele ninguém vê, e custaria quadros à abertura. */
+.js .hero__media img {
+  animation: hero-settle 2.8s var(--ease-soft) var(--intro-text) both;
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Véu à esquerda para o título e uma faixa leve no topo para o menu. */
+  background:
+    linear-gradient(
+      180deg,
+      var(--color-scrim-soft) 0,
+      var(--color-scrim-clear) calc(var(--header-h) * 1.6)
+    ),
+    linear-gradient(
+      90deg,
+      var(--color-scrim) 0%,
+      var(--color-scrim-soft) 36%,
+      var(--color-scrim-clear) 66%
+    );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  align-content: end;
+  gap: var(--space-lg);
+  padding-block: calc(var(--header-h) + var(--space-3xl))
+    clamp(var(--space-2xl), 11svh, var(--space-4xl));
+}
+
+.hero__title {
+  max-width: 13ch;
+  font-size: var(--text-display);
+  line-height: 1.02;
+}
+
+.hero__word {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+  vertical-align: top;
+}
+
+.hero__word > span {
+  display: inline-block;
+}
+
+.js .hero__word > span {
+  animation: word-rise 1.3s var(--ease-soft) calc(var(--intro-text) + var(--w, 0) * 80ms) both;
+}
+
+@keyframes word-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.hero__lead {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+.js .hero__lead,
+.js .hero__content .actions {
+  animation: fade-rise 1.1s var(--ease-soft) calc(var(--intro-text) + 0.4s) both;
+}
+
+.js .hero__content .actions {
+  animation-delay: calc(var(--intro-text) + 0.52s);
+}
+
+/* O WhatsApp flutuante chega com o resto da página, não por cima da cortina fechada. */
+.intro-play .whatsapp-float {
+  animation: fade-rise 1.1s var(--ease-soft) calc(var(--intro-text) + 0.75s) backwards;
+}
+
+.intro-play .site-header {
+  animation: fade-rise 1.1s var(--ease-soft) calc(var(--intro-text) + 0.4s) both;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Celular: como no desktop, o texto fica sobre a foto. A tela inteira é a foto; um véu azul
+   profundo sobe de baixo para o texto claro, e um véu claro desce do topo para o menu. */
+@media (max-width: 48em) {
+  .hero {
+    min-height: max(560px, 100svh);
+  }
+
+  .hero__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        var(--color-scrim) 0,
+        var(--color-scrim-soft) var(--header-h),
+        var(--color-scrim-clear) calc(var(--header-h) * 1.8)
+      ),
+      linear-gradient(
+        0deg,
+        var(--color-photo-scrim) 0%,
+        var(--color-photo-scrim) 40%,
+        var(--color-photo-scrim-soft) 60%,
+        var(--color-photo-scrim-clear) 80%
+      );
+  }
+
+  .hero__content {
+    gap: var(--space-md);
+    padding-block: calc(var(--header-h) + var(--space-2xl)) var(--space-xl);
+  }
+
+  .hero__title {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 10.5vw, 3.25rem);
+  }
+
+  .hero__lead {
+    font-size: var(--text-md);
+    line-height: 1.5;
+  }
+
+  .hero__content .actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-xs);
+  }
+
+  .hero__content .btn--secondary {
+    justify-self: start;
+  }
+}
+
+/* Celular deitado (tela baixa): sem altura mínima de desktop e título menor, para caber numa tela. */
+@media (orientation: landscape) and (max-height: 32em) {
+  .hero {
+    min-height: 100svh;
+  }
+
+  .hero__content {
+    gap: var(--space-sm);
+    padding-block: calc(var(--header-h) + var(--space-md)) var(--space-lg);
+  }
+
+  .hero__title {
+    max-width: 22ch;
+    font-size: clamp(2rem, 9svh, 2.75rem);
+  }
+
+  .hero__lead {
+    max-width: 56ch;
+    font-size: var(--text-md);
+    line-height: 1.45;
+  }
+}
+
+/* Até 48em o texto fica sobre a foto: deitado, ele ocupa a altura toda. A faixa do cabeçalho
+   termina nele, e o véu escuro vem da esquerda, atrás do texto. */
+@media (orientation: landscape) and (max-height: 32em) and (max-width: 48em) {
+  .hero__scrim {
+    background:
+      linear-gradient(
+        180deg,
+        var(--color-scrim) 0,
+        var(--color-scrim-soft) calc(var(--header-h) * 0.85),
+        var(--color-scrim-clear) var(--header-h)
+      ),
+      linear-gradient(
+        90deg,
+        var(--color-photo-scrim) 0%,
+        var(--color-photo-scrim) 55%,
+        var(--color-photo-scrim-soft) 75%,
+        var(--color-photo-scrim-clear) 100%
+      );
+  }
+
+  .hero__content {
+    max-width: 64%;
+    margin-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-play .curtain {
+    display: none;
+  }
+
+  .js .hero__media img,
+  .js .hero__word > span,
+  .js .hero__lead,
+  .js .hero__content .actions,
+  .intro-play .site-header {
+    animation: none;
+  }
+}

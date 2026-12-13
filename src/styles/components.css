@@ -1,0 +1,738 @@
+/* Componentes compartilhados: botões, links, cabeçalho, menu, rodapé, molduras de imagem, revelação. */
+
+/* ---------- Botões ----------
+   Primário: cor chapada, que muda de tom com o ponteiro. Secundário: texto sobre um fio, sem caixa.
+   Sem efeito de cortina nos botões: foi testado e a empresa não gostou. Ele fica só na abertura. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  border: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-btn);
+  font-weight: var(--display-weight);
+  line-height: 1.2;
+  text-align: start;
+  text-decoration: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn__label {
+  text-wrap: balance;
+}
+
+.btn__icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+/* Hover só com ponteiro: no toque ele gruda (e volta assim pelo botão "voltar"). Lá quem
+   responde é o :active. */
+@media (hover: hover) {
+  .btn:hover .btn__icon[data-direction='right'] {
+    transform: translateX(4px);
+  }
+
+  .btn:hover .btn__icon[data-direction='down'] {
+    transform: translateY(4px);
+  }
+}
+
+.btn--primary {
+  --btn-bg: var(--color-navy);
+  --btn-bg-hover: var(--color-navy-2);
+  --btn-ink: var(--color-navy-ink);
+  justify-content: space-between;
+  gap: var(--space-xl);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-control);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  transition: background-color var(--dur-long) var(--ease-soft);
+}
+
+@media (hover: hover) {
+  .btn--primary:not(:disabled):hover {
+    background: var(--btn-bg-hover);
+  }
+}
+
+.btn--primary:not(:disabled):active {
+  background: var(--btn-bg-hover);
+  transform: translateY(1px);
+}
+
+.field .btn--primary,
+.mobile-menu .btn--primary {
+  --btn-bg: var(--color-sand);
+  --btn-bg-hover: var(--color-sand-2);
+  --btn-ink: var(--color-navy-deep);
+}
+
+.btn--secondary {
+  gap: var(--space-sm);
+  color: var(--color-ink-2);
+}
+
+.btn--secondary .btn__label {
+  position: relative;
+  padding-block: var(--space-2xs);
+  border-bottom: 1px solid var(--color-rule-strong);
+}
+
+/* O fio se tinge do centro para as pontas. */
+.btn--secondary .btn__label::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform var(--dur-cloth) var(--ease-fabric);
+}
+
+@media (hover: hover) {
+  .btn--secondary:hover .btn__label::after {
+    transform: scaleX(1);
+  }
+}
+
+.btn--secondary:active .btn__label::after {
+  transform: scaleX(1);
+  transition-duration: var(--dur-short);
+}
+
+/* Texto claro sobre foto: só no celular, onde as aberturas põem o texto sobre a foto.
+   O botão principal mantém o azul do desktop. */
+@media (max-width: 48em) {
+  .photo-ink {
+    --color-ink: var(--color-navy-ink);
+    --color-ink-2: var(--color-navy-ink);
+    --color-muted: var(--color-navy-ink);
+    --color-rule-strong: var(--color-navy-muted);
+    --color-focus: var(--color-sand);
+    color: var(--color-navy-ink);
+  }
+
+  /* Halo escuro só no título: separa as letras de pontos claros da foto (a luz em Parceiros). */
+  .photo-ink h1 {
+    text-shadow: 0 0 1.5rem var(--color-photo-scrim);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-xl);
+}
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky-nav);
+  height: var(--header-h);
+  color: var(--color-ink-2);
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-rule);
+  transition: opacity var(--dur-long) var(--ease-out);
+}
+
+.site-header[data-overlay='true'] {
+  margin-bottom: calc(-1 * var(--header-h));
+}
+
+.site-header[data-overlay='true'][data-scrolled='false']::before {
+  opacity: 0;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  height: 100%;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.site-header__brand img {
+  width: auto;
+  height: 58px;
+}
+
+@media (max-width: 60em) {
+  .site-header__brand img {
+    height: 46px;
+  }
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.site-nav__list {
+  display: flex;
+  gap: var(--space-xl);
+  list-style: none;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+
+.site-nav__link[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .site-nav__link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-xs);
+  margin-inline-end: calc(-1 * var(--space-xs));
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.menu-button:active {
+  transform: translateY(1px);
+}
+
+.menu-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 60em) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+
+  .site-header__brand img {
+    height: 36px;
+  }
+}
+
+/* ---------- Menu móvel: duas folhas que se fecham como cortinas ---------- */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-navy-ink);
+  overflow: hidden;
+}
+
+.mobile-menu::backdrop {
+  background: transparent;
+}
+
+.mobile-menu__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background: var(--color-navy);
+  color: var(--color-navy-ink);
+  /* MobileMenu.tsx espera este tempo antes de fechar o diálogo (CLOSE_MS). */
+  transition: transform var(--dur-menu) var(--ease-fabric);
+}
+
+.mobile-menu__panel--left {
+  left: 0;
+  transform: translateX(-101%);
+}
+
+.mobile-menu__panel--right {
+  right: 0;
+  transform: translateX(101%);
+}
+
+.mobile-menu[data-state='open'] .mobile-menu__panel {
+  transform: none;
+}
+
+.mobile-menu__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 var(--gutter) var(--space-xl);
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+
+.mobile-menu[data-state='open'] .mobile-menu__content {
+  opacity: 1;
+  transition-duration: var(--dur-long);
+  /* Os links esperam as folhas se encontrarem, senão aparecem sobre o texto da página. */
+  transition-delay: 400ms;
+}
+
+.mobile-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+}
+
+.mobile-menu__top img {
+  width: auto;
+  height: 36px;
+}
+
+.mobile-menu__close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0 var(--space-xs);
+  margin-inline-end: calc(-1 * var(--space-xs));
+  border: 0;
+  background: none;
+  color: var(--color-navy-ink);
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+
+.mobile-menu__close:focus-visible,
+.mobile-menu__link:focus-visible,
+.mobile-menu .btn:focus-visible {
+  outline-color: var(--color-sand);
+}
+
+.mobile-menu__close svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-menu nav {
+  margin-block: auto;
+}
+
+.mobile-menu__list {
+  display: grid;
+  gap: var(--space-2xs);
+  list-style: none;
+}
+
+.mobile-menu__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 8vw, 2.75rem);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.mobile-menu__link[aria-current='page'] {
+  color: var(--color-sand);
+}
+
+.mobile-menu__foot {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-navy-rule);
+  color: var(--color-navy-muted);
+  font-size: var(--text-sm);
+}
+
+.mobile-menu__foot p a {
+  color: var(--color-navy-ink);
+}
+
+.mobile-menu .btn {
+  justify-self: start;
+}
+
+/* ---------- Rodapé ---------- */
+.site-footer {
+  /* Embaixo, espaço para o botão flutuante do WhatsApp não cobrir a última linha. */
+  padding-block: var(--space-3xl) calc(var(--float-size) + var(--float-offset) * 2);
+}
+
+.site-footer__mast {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl) var(--gap-columns);
+  padding-bottom: var(--space-3xl);
+  border-bottom: 1px solid var(--color-navy-rule);
+}
+
+.site-footer__brand {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+}
+
+.site-footer__brand img {
+  width: 220px;
+  height: auto;
+}
+
+.site-footer__line {
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  line-height: 1.25;
+  color: var(--color-navy-ink);
+}
+
+.site-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+}
+
+.site-footer__heading {
+  margin-bottom: var(--space-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-sand);
+}
+
+.site-footer__list {
+  display: grid;
+  gap: var(--space-2xs);
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--color-navy-muted);
+}
+
+.site-footer__list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--color-navy-ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .site-footer__list a:hover {
+    text-decoration: underline;
+  }
+}
+
+.site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--color-navy-muted);
+}
+
+/* Abaixo de 80em as três colunas de links ganham a largura toda, sob a marca. */
+@media (max-width: 80em) {
+  .site-footer__mast {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Celular: navegação e sede lado a lado; contato (endereços mais longos) na linha de baixo. */
+@media (max-width: 40em) {
+  .site-footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-footer__cols > :nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .site-footer__brand img {
+    width: 160px;
+  }
+}
+
+/* Alvos de toque de 44px nos links do rodapé. */
+@media (pointer: coarse) {
+  .site-footer__list a {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Moldura de imagem ---------- */
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 4 / 5);
+}
+
+.frame > picture,
+.frame > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* A cor dominante fica na <picture>, que é o que abre na revelação. */
+.frame > picture {
+  background: var(--frame-color, var(--color-paper-3));
+}
+
+.frame img {
+  object-fit: cover;
+}
+
+/* Celular deitado: nenhuma foto passa da altura da tela. Com aspect-ratio, o limite de altura
+   também estreita a moldura, então a foto aparece inteira, sem corte. */
+@media (orientation: landscape) and (max-height: 32em) {
+  .frame {
+    max-height: 85svh;
+  }
+}
+
+.frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  outline: 1px solid var(--color-shadow);
+  outline-offset: -1px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.caption {
+  margin-top: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+/* ---------- Revelação ao rolar (uma só linguagem: a cortina que se abre) ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-soft),
+    transform var(--dur-reveal) var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Imagens abrem do centro para as laterais, como cortinas.
+   O recorte fica na <picture>, nunca na moldura observada: o IntersectionObserver do Chromium
+   aplica o clip-path do próprio alvo, e uma moldura recortada à largura zero nunca entra na tela. */
+.js [data-reveal='curtain'] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal='curtain'] > picture {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path var(--dur-image) var(--ease-fabric);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.js [data-reveal='curtain']:not(.is-in)::after {
+  opacity: 0;
+}
+
+.js [data-reveal='curtain'] img {
+  transform: scale(1.08);
+  transition: transform calc(var(--dur-image) * 1.4) var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 120ms);
+}
+
+.js [data-reveal='curtain'].is-in > picture {
+  clip-path: inset(0 0 0 0);
+}
+
+.js [data-reveal='curtain'].is-in img {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal='curtain'],
+  .js [data-reveal='curtain'] > picture {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+
+  .js [data-reveal='curtain']:not(.is-in)::after {
+    opacity: 0.25;
+  }
+
+  .js [data-reveal='curtain'] img {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Seções ---------- */
+.section {
+  padding-block: var(--section-gap);
+}
+
+.lead {
+  max-width: 48ch;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 60ch;
+}
+
+.statement {
+  max-width: 30ch;
+  font-family: var(--font-display);
+  font-size: var(--text-statement);
+  line-height: 1.18;
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink-2);
+  text-wrap: balance;
+}
+
+/* Fato que a empresa ainda não forneceu: aparece como lacuna a preencher. */
+.fill {
+  display: inline-block;
+  padding: var(--space-2xs) var(--space-xs);
+  outline: 1px dashed currentColor;
+  outline-offset: -1px;
+  color: var(--color-muted);
+}
+
+/* ---------- WhatsApp flutuante ---------- */
+/* Único elemento redondo do site: é a convenção que o visitante reconhece nesse canto.
+   Nas cores da marca; quem diz "WhatsApp" é o símbolo. */
+.whatsapp-float {
+  position: fixed;
+  right: max(var(--float-offset), env(safe-area-inset-right));
+  bottom: max(var(--float-offset), env(safe-area-inset-bottom));
+  z-index: var(--z-sticky);
+  display: grid;
+  place-items: center;
+  width: var(--float-size);
+  height: var(--float-size);
+  border-radius: 50%;
+  background: var(--color-whatsapp);
+  color: var(--color-whatsapp-ink);
+  /* Fio areia: separa o botão das faixas azuis e das fotos. */
+  border: 1px solid var(--color-whatsapp-ink);
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    opacity var(--dur-short) var(--ease-out),
+    visibility var(--dur-short),
+    transform var(--dur-short) var(--ease-out);
+}
+
+/* Um botão da página está embaixo dele. */
+.whatsapp-float[data-away='true']:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.whatsapp-float svg {
+  width: 26px;
+  height: 26px;
+}
+
+@media (hover: hover) {
+  .whatsapp-float:hover {
+    background: var(--color-whatsapp-2);
+    color: var(--color-whatsapp-ink-2);
+  }
+}
+
+.whatsapp-float:active {
+  background: var(--color-whatsapp-2);
+  color: var(--color-whatsapp-ink-2);
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float,
+  .whatsapp-float:hover,
+  .whatsapp-float:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media print {
+  .whatsapp-float {
+    display: none;
+  }
+}

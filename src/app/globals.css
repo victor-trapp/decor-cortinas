@@ -1,0 +1,16 @@
+/* Hallmark · shape: custom · genre: editorial · theme: brand (spec 2026-12-11, LOGO DECOR/CORES.png) · idea: "the site opens and closes like the curtains DECOR makes: navy fabric parts to reveal real rooms" · vibe: "navy, light through voil, architectural calm"
+ * paper: oklch(97.4% 0.006 241) · accent: oklch(34.1% 0.064 241) · display: Marcellus · body: Jost · hero: full-bleed photograph of a sheer curtain opening onto the sea, revealed by two navy curtain panels, head bottom-left on a paper scrim · nav: logo left, five links right, a curtain dialog under 60em · footer: navy mast, sand logo over three short columns · signature: The Curtain Reveal
+ * axes: light/roman-serif/chromatic-navy · posture: committed (navy field carries about 40% of each page) · contrast: pass · fold: pass · copy: verbatim (SITE DECOR CORTINAS.docx) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: R, the approved copy runs longer than one idea a screen; carried it with scale, columns and navy fields instead of cutting the client's words */
+
+@import url('../styles/tokens.css');
+@import url('../styles/base.css');
+@import url('../styles/components.css');
+@import url('../styles/hero.css');
+@import url('../styles/home.css');
+@import url('../styles/pages.css');
+
+html,
+body {
+  overflow-x: clip;
+}
