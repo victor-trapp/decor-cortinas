@@ -1,0 +1,209 @@
+{
+  "$comment": "Fonte única das imagens do site. 'src' é relativo à raiz do projeto. Depois de alterar, rode: npm run images",
+  "images": [
+    {
+      "id": "hero-mar",
+      "src": "PROJETOS/DECOR CORTINAS  (66 de 68).jpg",
+      "alt": "Mulher abre uma cortina de voil branca e revela a vista para o mar em uma sala de jantar",
+      "position": "62% 50%",
+      "crops": {
+        "landscape": {
+          "aspect": 1.5,
+          "y": 0.42
+        }
+      }
+    },
+    {
+      "id": "jantar-contraluz",
+      "src": "PROJETOS/DECOR CORTINAS  (20 de 68).jpg",
+      "alt": "Cadeiras de jantar em contraluz diante de uma cortina de voil que filtra a luz do dia",
+      "position": "50% 55%"
+    },
+    {
+      "id": "lounge-movimento",
+      "src": "PROJETOS/DECOR CORTINAS  (27 de 68).jpg",
+      "alt": "Área de convivência com sofá, mesas e bancos altos, envolvida por cortinas de voil em toda a extensão das janelas",
+      "position": "50% 60%"
+    },
+    {
+      "id": "detalhe-pingente",
+      "src": "PROJETOS/DECOR CORTINAS  (31 de 68).jpg",
+      "alt": "Mãos seguram o prendedor de uma cortina com borla diante de uma janela com vista para o mar",
+      "position": "50% 40%"
+    },
+    {
+      "id": "jantar-voil",
+      "src": "PROJETOS/DECOR CORTINAS  (50 de 68).jpg",
+      "alt": "Mesa de jantar com cadeiras em tom caramelo diante de cortinas de voil do piso ao teto",
+      "position": "50% 60%"
+    },
+    {
+      "id": "quarto-floral",
+      "src": "PROJETOS/DECOR CORTINAS  (54 de 68).jpg",
+      "alt": "Quarto de casal com roupa de cama floral e cortina de voil com borla na janela",
+      "position": "50% 60%"
+    },
+    {
+      "id": "quarto-claro",
+      "src": "PROJETOS/DECOR CORTINAS  (6 de 68).jpg",
+      "alt": "Quarto claro com cama de casal e cortina de voil branca filtrando a luz da janela",
+      "position": "50% 50%"
+    },
+    {
+      "id": "quarto-movimento",
+      "src": "PROJETOS/DECOR CORTINAS  (15 de 68).jpg",
+      "alt": "Pessoa caminha diante de uma cortina branca em um quarto com penteadeira",
+      "position": "50% 50%"
+    },
+    {
+      "id": "living-integrado",
+      "src": "PROJETOS/1773abb8-22f7-4241-a4b0-8023b45ada62.jpg",
+      "alt": "Living integrado com sofá claro, painel de madeira e cortinas de voil ao fundo",
+      "position": "50% 55%"
+    },
+    {
+      "id": "cozinha-branca",
+      "src": "PROJETOS/2c90105d-d14a-4ba7-b4cf-a2a02831737e.jpg",
+      "alt": "Cozinha clara em U com cortina de voil cobrindo toda a janela ao fundo",
+      "position": "50% 50%"
+    },
+    {
+      "id": "cozinha-bancada",
+      "src": "PROJETOS/442e8def-eb85-4d62-a23d-5639e7cd8d93.jpg",
+      "alt": "Cozinha com bancada central e cortina de voil iluminada pela luz natural",
+      "position": "50% 45%"
+    },
+    {
+      "id": "cozinha-persiana",
+      "src": "PROJETOS/8928e9ea-313e-4695-9a71-2954bfa57bd4.jpg",
+      "alt": "Cozinha linear com persiana de faixas horizontais na janela",
+      "position": "50% 40%"
+    },
+    {
+      "id": "cozinha-ilha-persiana",
+      "src": "PROJETOS/9c44ed3a-4552-40f7-a442-da51848926e6.jpg",
+      "alt": "Cozinha com ilha, banquetas e persiana de faixas horizontais na janela lateral",
+      "position": "50% 50%"
+    },
+    {
+      "id": "living-por-do-sol",
+      "src": "PROJETOS/SaveClip.App_861479092_18383094853233717_4295585029076793661_n.jpg",
+      "alt": "Sala de estar com sofá claro e cortinas de voil recebendo a luz do fim de tarde",
+      "position": "50% 50%"
+    },
+    {
+      "id": "sofa-roda-gigante",
+      "src": "PROJETOS/SaveClip.App_861762687_18383094793233717_252325986062362687_n (2).jpg",
+      "alt": "Sofá modular diante de cortinas de voil abertas para a vista de uma roda-gigante",
+      "position": "50% 50%"
+    },
+    {
+      "id": "suite-varanda",
+      "src": "PROJETOS/SaveClip.App_861868920_18383094844233717_5421873870984345948_n (1).jpg",
+      "alt": "Suíte com cortina de voil junto à porta de vidro que dá para a varanda",
+      "position": "50% 50%"
+    },
+    {
+      "id": "living-longo",
+      "src": "PROJETOS/SaveClip.App_863729741_18383094769233717_7948505428656991538_n.jpg",
+      "alt": "Living amplo com sofá, aparador e cortinas de voil ao longo das janelas",
+      "position": "50% 50%"
+    },
+    {
+      "id": "quarto-mar",
+      "src": "PROJETOS/1C835435-41CA-4B28-AE6A-C0B133089345.png",
+      "alt": "Cortinas em tom areia emolduram uma janela com vista para o mar",
+      "position": "50% 50%"
+    },
+    {
+      "id": "living-pedra",
+      "src": "PROJETOS/260A63EA-548F-448E-AA4B-4A6664F19D81.png",
+      "alt": "Sala com sofá, parede de pedra e cortinas de voil do piso ao teto",
+      "position": "50% 50%"
+    },
+    {
+      "id": "fabrica",
+      "src": "PROJETOS/529B33F0-E7F6-4AD3-B35D-75DC5FC38696.png",
+      "alt": "Interior da fábrica da DECOR CORTINAS em Orleans, com mesas de corte e equipe de confecção nas máquinas de costura",
+      "position": "50% 50%"
+    },
+    {
+      "id": "salao-madeira",
+      "src": "PROJETOS/8D8D6A47-5D95-41AE-B3CB-F336F332C3D0.png",
+      "alt": "Pessoa ajusta uma cortina de voil sob um forro de madeira inclinado",
+      "position": "50% 60%"
+    },
+    {
+      "id": "hall-persiana",
+      "src": "PROJETOS/8FAE7759-5C15-4F4F-9892-6E46D2356DE2.png",
+      "alt": "Hall de entrada com persianas de madeira nas janelas e aparador decorado",
+      "position": "50% 50%"
+    },
+    {
+      "id": "salao-luminaria",
+      "src": "PROJETOS/B5D7BDBD-26CE-42AE-83A4-CC2AFD762CD2.png",
+      "alt": "Sala de jantar com mesa longa, luminária escultural e cortinas de voil sob forro de madeira",
+      "position": "50% 55%"
+    },
+    {
+      "id": "salao-jantar-longo",
+      "src": "PROJETOS/E169D550-BE63-47AA-BFB9-4CDB9D0B88C6.png",
+      "alt": "Mesa de jantar longa em madeira com cortinas em tom areia ao longo de toda a parede",
+      "position": "50% 55%"
+    },
+    {
+      "id": "cozinha-curva",
+      "src": "PROJETOS/FE30E01B-A371-4396-883B-935CAC42CE01.png",
+      "alt": "Cortinas em curva acompanham as paredes de uma cozinha integrada com ilha",
+      "position": "50% 50%"
+    },
+    {
+      "id": "escritorio-persiana",
+      "src": "PROJETOS/IMG_5994.PNG",
+      "alt": "Home office com cadeira, estante metálica e persiana de faixas horizontais na janela",
+      "position": "50% 50%"
+    },
+    {
+      "id": "voil-contraluz",
+      "src": "PROJETOS/IMG_5996.PNG",
+      "alt": "Cortinas de voil dourado em contraluz junto a uma porta de varanda",
+      "position": "50% 50%"
+    },
+    {
+      "id": "tecido-detalhe",
+      "src": "PROJETOS/IMG_5998.PNG",
+      "alt": "Mão toca o caimento de um tecido claro de cortina em close",
+      "position": "50% 50%"
+    },
+    {
+      "id": "restaurante-tijolos",
+      "src": "PROJETOS/IMG_8346.PNG",
+      "alt": "Salão com paredes de tijolos, mesa longa e cortinas claras nas janelas altas",
+      "position": "50% 50%"
+    },
+    {
+      "id": "restaurante-mesa-redonda",
+      "src": "PROJETOS/IMG_8347.PNG",
+      "alt": "Mesa redonda diante de janelas altas com cortinas, entre paredes de tijolos",
+      "position": "50% 50%"
+    },
+    {
+      "id": "pe-direito-duplo",
+      "src": "PROJETOS/IMG_6840.JPG",
+      "alt": "Cortinas de voil em pé-direito duplo filtrando a luz sobre uma mesa de jantar",
+      "position": "50% 40%"
+    },
+    {
+      "id": "chale-luz",
+      "src": "PROJETOS/IMG_8664.JPG",
+      "alt": "Chalé em formato de A com cortinas claras atravessadas pela luz do sol",
+      "position": "50% 45%"
+    },
+    {
+      "id": "chale-banheira",
+      "src": "PROJETOS/IMG_8665.JPG",
+      "alt": "Banheira junto a uma janela alta com cortinas presas por abraçadeiras em um chalé",
+      "position": "50% 55%"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "hero-mar": {
+    "width": 3831,
+    "height": 5746,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#989898",
+    "landscape": {
+      "width": 3831,
+      "height": 2554,
+      "widths": [
+        480,
+        768,
+        1080,
+        1440,
+        1920,
+        2560
+      ]
+    }
+  },
+  "jantar-contraluz": {
+    "width": 2495,
+    "height": 3743,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2495
+    ],
+    "color": "#080808"
+  },
+  "lounge-movimento": {
+    "width": 3863,
+    "height": 5794,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#a8a8a8"
+  },
+  "detalhe-pingente": {
+    "width": 4000,
+    "height": 6000,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#5888a8"
+  },
+  "jantar-voil": {
+    "width": 4000,
+    "height": 6000,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#a8b8b8"
+  },
+  "quarto-floral": {
+    "width": 4000,
+    "height": 6000,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#a89898"
+  },
+  "quarto-claro": {
+    "width": 3932,
+    "height": 5898,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#a8a8a8"
+  },
+  "quarto-movimento": {
+    "width": 3586,
+    "height": 5379,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#b8a898"
+  },
+  "living-integrado": {
+    "width": 1706,
+    "height": 2560,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1706
+    ],
+    "color": "#d8c8b8"
+  },
+  "cozinha-branca": {
+    "width": 1706,
+    "height": 2560,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1706
+    ],
+    "color": "#c8b8a8"
+  },
+  "cozinha-bancada": {
+    "width": 1706,
+    "height": 2560,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1706
+    ],
+    "color": "#d8d8c8"
+  },
+  "cozinha-persiana": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      768,
+      1066
+    ],
+    "color": "#c8c8b8"
+  },
+  "cozinha-ilha-persiana": {
+    "width": 1066,
+    "height": 1600,
+    "widths": [
+      480,
+      768,
+      1066
+    ],
+    "color": "#c8c8c8"
+  },
+  "living-por-do-sol": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "color": "#b88868"
+  },
+  "sofa-roda-gigante": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "color": "#b89878"
+  },
+  "suite-varanda": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "color": "#b88868"
+  },
+  "living-longo": {
+    "width": 1080,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1080
+    ],
+    "color": "#b88868"
+  },
+  "quarto-mar": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      768,
+      1080,
+      1086
+    ],
+    "color": "#b8a888"
+  },
+  "living-pedra": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      768,
+      1080,
+      1086
+    ],
+    "color": "#c8a888"
+  },
+  "fabrica": {
+    "width": 1448,
+    "height": 1086,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1448
+    ],
+    "color": "#a89888"
+  },
+  "salao-madeira": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      768,
+      1080,
+      1086
+    ],
+    "color": "#c8a888"
+  },
+  "hall-persiana": {
+    "width": 999,
+    "height": 1332,
+    "widths": [
+      480,
+      768,
+      999
+    ],
+    "color": "#b8a898"
+  },
+  "salao-luminaria": {
+    "width": 1033,
+    "height": 1378,
+    "widths": [
+      480,
+      768,
+      1033
+    ],
+    "color": "#a88858"
+  },
+  "salao-jantar-longo": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      768,
+      1080,
+      1086
+    ],
+    "color": "#b89878"
+  },
+  "cozinha-curva": {
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      480,
+      768,
+      1080,
+      1086
+    ],
+    "color": "#b89888"
+  },
+  "escritorio-persiana": {
+    "width": 1179,
+    "height": 1532,
+    "widths": [
+      480,
+      768,
+      1080,
+      1179
+    ],
+    "color": "#f8f8f8"
+  },
+  "voil-contraluz": {
+    "width": 1179,
+    "height": 1434,
+    "widths": [
+      480,
+      768,
+      1080,
+      1179
+    ],
+    "color": "#f8e8c8"
+  },
+  "tecido-detalhe": {
+    "width": 1179,
+    "height": 1457,
+    "widths": [
+      480,
+      768,
+      1080,
+      1179
+    ],
+    "color": "#c8c8c8"
+  },
+  "restaurante-tijolos": {
+    "width": 1179,
+    "height": 1475,
+    "widths": [
+      480,
+      768,
+      1080,
+      1179
+    ],
+    "color": "#c8b8a8"
+  },
+  "restaurante-mesa-redonda": {
+    "width": 1179,
+    "height": 1489,
+    "widths": [
+      480,
+      768,
+      1080,
+      1179
+    ],
+    "color": "#f8f8f8"
+  },
+  "pe-direito-duplo": {
+    "width": 1365,
+    "height": 2048,
+    "widths": [
+      480,
+      768,
+      1080,
+      1365
+    ],
+    "color": "#f8f8f8"
+  },
+  "chale-luz": {
+    "width": 4000,
+    "height": 6000,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#785828"
+  },
+  "chale-banheira": {
+    "width": 3859,
+    "height": 5788,
+    "widths": [
+      480,
+      768,
+      1080,
+      1440,
+      1920,
+      2560
+    ],
+    "color": "#d8a878"
+  }
+}
