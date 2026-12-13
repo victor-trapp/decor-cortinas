@@ -1,0 +1,44 @@
+{
+  "name": "decor-cortinas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site institucional da DECOR CORTINAS",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out -c ../serve.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "images": "node scripts/process-images.mjs",
+    "test": "playwright test --project=unit",
+    "test:e2e": "playwright test --project=desktop --project=mobile",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.13",
+    "lucide-react": "^1.90.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.1",
+    "prettier": "^3.10.2",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6",
+    "typescript": "~6.0.3"
+  }
+}

@@ -1,0 +1,11 @@
+.next
+out
+node_modules
+public
+PROJETOS
+LOGO DECOR
+src/content/media-manifest.json
+src/content/map-data.ts
+playwright-report
+test-results
+CLAUDE.MD

@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+.env
+playwright-report/
+test-results/
+.hallmark/
+
+# Originais da empresa (fotos, vídeos, marca, briefing): ficam fora do Git, com cópia à parte.
+# O site usa as versões geradas em public/.
+PROJETOS/
+LOGO DECOR/
+*.docx
+CLAUDE.MD
