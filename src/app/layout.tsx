@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     siteName: site.name,
-    title: `${site.name} | ${site.tagline}`,
+    title: `${site.shareName} | ${site.tagline}`,
     description: site.description,
     images: [{ url: '/og/decor-cortinas.jpg', width: 1200, height: 630, alt: site.name }],
   },

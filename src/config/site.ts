@@ -8,6 +8,8 @@ export const site = {
   name: 'Decor',
   /** Só no título da aba do navegador. No resto do site a marca é "Decor". */
   tabName: 'DECOR CORTINAS',
+  /** Só no título que aparece ao compartilhar o link (WhatsApp, Instagram). */
+  shareName: 'Decor Cortinas',
   shortName: 'Decor',
   tagline: 'A arte de vestir espaços com excelência.',
   footerLine: '15 anos vestindo ambientes com excelência.',

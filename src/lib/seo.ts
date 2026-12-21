@@ -19,7 +19,7 @@ export function pageMetadata({
       type: 'website',
       locale: 'pt_BR',
       siteName: site.name,
-      title: title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`,
+      title: title ? `${title} | ${site.shareName}` : `${site.shareName} | ${site.tagline}`,
       description,
       images: [{ url: '/og/decor-cortinas.jpg', width: 1200, height: 630, alt: site.name }],
       ...(site.url ? { url: path } : {}),
