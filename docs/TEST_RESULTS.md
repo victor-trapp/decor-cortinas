@@ -21,7 +21,7 @@ Ambiente: Ubuntu 24.04, 4 núcleos, Node 20.19, Next.js 16.5.1, Playwright 1.66 
 
 ## O que os testes cobrem
 
-**Unitários** (`tests/unit`): máscara e validação de telefone brasileiro, esquema do formulário de parceiros (campos obrigatórios, opções "Outro" com texto, WhatsApp) e o envio: sem endpoint configurado o resultado é `not-configured` e nada é enviado.
+**Unitários** (`tests/unit`): máscara e validação de telefone brasileiro, esquema do formulário de parceiros (campos obrigatórios, opções "Outro" com texto, WhatsApp) e o texto que o cadastro leva para o WhatsApp.
 
 **Navegador** (`tests/e2e/site.spec.ts`), em desktop 1440x900 e celular (Pixel 7):
 
@@ -35,7 +35,7 @@ Ambiente: Ubuntu 24.04, 4 núcleos, Node 20.19, Next.js 16.5.1, Playwright 1.66 
 - menu do celular abre e fecha com Esc, e o botão dentro dele tem contraste de pelo menos 4,5:1;
 - galeria: abre em tela cheia, troca pelas setas do teclado, fecha com Esc e devolve o foco ao botão que a abriu;
 - perguntas frequentes abrem e fecham;
-- formulário de parceiros: valida os campos e, sem endpoint, mostra "Nada foi enviado" e nunca uma mensagem de sucesso;
+- formulário de parceiros: valida os campos, abre o WhatsApp com as respostas e nunca diz que o cadastro já foi recebido;
 - contato: mostra o WhatsApp oficial, +55 (48) 99634-6051, com link `wa.me`;
 - WhatsApp de parceiros (em Contato e no formulário de Parceiros) abre com a mensagem para empresas;
 - com movimento ligado, o menu abre cada página pelo começo;
@@ -133,7 +133,7 @@ Capturas de todas as páginas em 1440x900 e iPhone 13, mais o mapa e o rodapé e
 
 - **Outros navegadores.** Todos os testes automáticos rodam no Chromium. Falta conferir Safari (macOS e iPhone) e Firefox à mão, principalmente a abertura, a galeria e o menu do celular.
 - **Leitores de tela.** O axe e o Lighthouse não substituem um teste com VoiceOver ou NVDA.
-- **Envio real do formulário.** Não há endpoint configurado (`NEXT_PUBLIC_PARTNER_FORM_ENDPOINT`). Os testes só garantem que nada é enviado e que o site não finge sucesso. Depois de configurar, teste um envio real de ponta a ponta.
+- **Envio real do formulário.** O teste confere a aba que abre e o texto da mensagem, sem falar com o WhatsApp. Falta enviar um cadastro de verdade a partir de um celular.
 - **WhatsApp no aparelho.** O teste confere o link `wa.me`; falta abrir num celular e ver que cada botão abre a conversa com a mensagem inicial da jornada.
 - **Aparelhos reais.** A versão de celular foi conferida em emulação (360x780, 393x852, 440x956, 667x375 e 852x393) e aberta num iPhone pela rede local. Falta um Android real e o Safari deitado.
 

@@ -10,8 +10,12 @@ export const isWhatsappConfigured = site.whatsapp.number.length >= 12;
 /** Link do WhatsApp com a mensagem inicial da jornada; sem número configurado, leva para /contato. */
 export function whatsappHref(journey: WhatsappJourney): string {
   if (!isWhatsappConfigured) return WHATSAPP_FALLBACK_HREF;
-  const text = encodeURIComponent(whatsappMessages[journey]);
-  return `https://wa.me/${site.whatsapp.number}?text=${text}`;
+  return whatsappTextHref(whatsappMessages[journey]);
+}
+
+/** Link do WhatsApp com um texto qualquer já escrito na conversa. */
+export function whatsappTextHref(text: string): string {
+  return `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(text)}`;
 }
 
 /** Número formatado para leitura: +55 (48) 99999-9999 */

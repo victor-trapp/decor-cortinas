@@ -94,7 +94,7 @@ Regras: só `transform`, `opacity` e `clip-path`; o `clip-path` da revelação f
 
 `src/components/`: `layout/` (cabeçalho, menu móvel, rodapé), `sections/` (seções das páginas), `motion/` (abertura e revelação), `ui/` (imagem, logotipo, link do WhatsApp), `forms/` (formulário B2B), `portfolio/` (galeria e tela cheia).
 
-Estados de controle: repouso, hover, foco visível (instantâneo), ativo, desabilitado (opacidade, cursor e atributo nativo), carregando e erro no formulário.
+Estados de controle: repouso, hover, foco visível (instantâneo), ativo, desabilitado (opacidade, cursor e atributo nativo) e erro no formulário.
 
 ### Botões
 

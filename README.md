@@ -40,11 +40,10 @@ npm run test:e2e    # navegador: páginas, abertura, galeria, formulário, acess
 
 ## Configuração (`.env.local` ou variáveis da hospedagem)
 
-| Variável                            | Para quê                                                              | Sem ela                                                                     |
-| ----------------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`              | URL canônica, sitemap, Open Graph                                     | sem URL canônica; sitemap sai com localhost                                 |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER`       | troca o número dos botões de WhatsApp (só dígitos: 55 + DDD + número) | usa o número oficial, +55 (48) 99634-6051, definido em `src/config/site.ts` |
-| `NEXT_PUBLIC_PARTNER_FORM_ENDPOINT` | destino do formulário de parceria (recebe POST com JSON)              | o formulário valida, mas avisa que nada foi enviado                         |
+| Variável                      | Para quê                                                              | Sem ela                                                                     |
+| ----------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`        | URL canônica, sitemap, Open Graph                                     | sem URL canônica; sitemap sai com localhost                                 |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | troca o número dos botões de WhatsApp (só dígitos: 55 + DDD + número) | usa o número oficial, +55 (48) 99634-6051, definido em `src/config/site.ts` |
 
 São variáveis de build: depois de mudar, rode `npm run build` de novo.
 
@@ -52,26 +51,7 @@ Demais dados da empresa (nome, cidade, Instagram, mensagens do WhatsApp, navega�
 
 ### Formulário de parceria
 
-O envio está isolado em `submitPartnerApplication` (`src/lib/partner-form.ts`). Ele faz `POST` em `NEXT_PUBLIC_PARTNER_FORM_ENDPOINT` com:
-
-```json
-{
-  "empresa": "…",
-  "responsavel": "…",
-  "cargo": "…",
-  "cargoOutro": "…",
-  "whatsapp": "48999998888",
-  "segmento": "…",
-  "segmentoOutro": "…",
-  "comercializa": "…",
-  "instalacao": "…",
-  "cidade": "…",
-  "origem": "site: /parceiros",
-  "enviadoEm": "2026-12-11T12:00:00.000Z"
-}
-```
-
-Qualquer serviço que aceite JSON por POST serve (um serviço de formulários, uma automação, uma função serverless que envia e-mail). O site só mostra a mensagem de sucesso quando o destino responde 2xx. Defina com a empresa quem recebe os cadastros e revise o aviso de privacidade (`site.partnerForm.privacyNotice` em `src/config/site.ts`).
+O botão abre uma conversa com o WhatsApp da empresa com as respostas já escritas (`partnerWhatsappHref` em `src/lib/partner-form.ts`). Quem preencheu ainda precisa tocar em enviar. O site não recebe nem guarda nada, e o número é o mesmo dos outros botões de WhatsApp.
 
 ## Publicar
 
@@ -104,6 +84,6 @@ Os originais ficam em `PROJETOS/` (fotos) e `LOGO DECOR/` (marca), **fora do Git
 
 ## Antes de publicar
 
-1. Destino do formulário de parceria e aviso de privacidade aprovado.
+1. Aviso de privacidade do formulário de parceria aprovado.
 2. Domínio de produção.
 3. Confirmação de que todas as fotos de `PROJETOS/` são obras entregues pela Decor (ver `docs/PROJECT_REQUIREMENTS.md` § 7).

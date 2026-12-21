@@ -463,9 +463,10 @@ test.describe('parceiros', () => {
     await expect(page.getByText(/Nosso modelo B2B é voltado ao fornecimento/)).toBeVisible();
   });
 
-  test('formulário valida e nunca finge um envio', async ({ page }) => {
+  test('formulário valida e abre o WhatsApp com as respostas', async ({ page, context }) => {
+    await context.route('https://wa.me/**', (route) => route.fulfill({ body: 'ok' }));
     await page.goto('/parceiros/#formulario');
-    const submit = page.getByRole('button', { name: 'Enviar cadastro' });
+    const submit = page.getByRole('button', { name: 'Enviar pelo WhatsApp' });
     await submit.click();
     await expect(page.getByText('Informe o nome da empresa.')).toBeVisible();
     await expect(page.getByLabel('Nome da empresa')).toBeFocused();
@@ -479,9 +480,20 @@ test.describe('parceiros', () => {
     await page.getByLabel('Não, mas temos interesse').check();
     await page.getByLabel('Equipe própria', { exact: true }).check();
     await page.getByLabel('Em qual cidade ou região sua empresa atua?').fill('Criciúma e região');
+    const opened = context.waitForEvent('page');
     await submit.click();
+    const url = new URL((await opened).url());
+    expect(url.href).toMatch(/^https:\/\/wa\.me\/5548996346051\?/);
+    expect(url.searchParams.get('text')).toContain('*Empresa:* Loja Exemplo\n');
 
-    await expect(page.getByRole('status').filter({ hasText: 'Nada foi enviado' })).toBeVisible();
-    await expect(page.getByText('Recebemos o cadastro')).toHaveCount(0);
+    // Não diz que já foi enviado, e serve de saída se o navegador bloquear a aba.
+    await expect(page.getByRole('status')).toContainText('Falta só tocar em enviar');
+    const link = page.getByRole('link', { name: 'abra o WhatsApp por aqui' });
+    await expect(link).toHaveAttribute('href', url.href);
+
+    // Mudou uma resposta: o link antigo não pode continuar ali. O resto do formulário fica.
+    await page.getByLabel('Nome da empresa').fill('Loja Nova');
+    await expect(link).toHaveCount(0);
+    await expect(page.getByLabel('Nome do responsável')).toHaveValue('Nome Exemplo');
   });
 });

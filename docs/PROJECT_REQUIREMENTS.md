@@ -68,30 +68,29 @@ Mensagens iniciais do WhatsApp (`whatsappMessages` em `src/config/site.ts`): a d
 - Menu móvel acessível.
 - Galeria com tela cheia (lightbox), navegação por teclado e gesto de deslizar.
 - Perguntas frequentes em acordeão acessível.
-- Formulário B2B com validação, máscara de telefone brasileiro e estados de envio.
+- Formulário B2B com validação, máscara de telefone brasileiro e envio pelo WhatsApp.
 
 ## 6. Integrações
 
-| Integração                 | Situação                                                                                                                                            |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Instagram                  | link direto, configurado                                                                                                                            |
-| WhatsApp                   | +55 (48) 99634-6051, informado pela empresa em 11/12/2026 e configurado em `src/config/site.ts`                                                     |
-| Formulário B2B             | **destino não fornecido**. O formulário valida, mas informa claramente que nada foi enviado até `NEXT_PUBLIC_PARTNER_FORM_ENDPOINT` ser configurado |
-| Analytics, CRM, pagamentos | fora do escopo, não implementados                                                                                                                   |
+| Integração                 | Situação                                                                                        |
+| -------------------------- | ----------------------------------------------------------------------------------------------- |
+| Instagram                  | link direto, configurado                                                                        |
+| WhatsApp                   | +55 (48) 99634-6051, informado pela empresa em 11/12/2026 e configurado em `src/config/site.ts` |
+| Formulário B2B             | abre o WhatsApp da empresa com as respostas já escritas; o site não guarda nada                 |
+| Analytics, CRM, pagamentos | fora do escopo, não implementados                                                               |
 
 ## 7. Informações faltando
 
-1. Destino do formulário de parceria: e-mail, CRM ou serviço de formulários, e quem recebe.
-2. Domínio de produção (para URLs canônicas, sitemap e Open Graph).
-3. Endereço completo da fábrica (rua, número, CEP), se a empresa quiser divulgar.
-4. E-mail comercial e telefone fixo, se houver.
-5. CNPJ e razão social, para rodapé e dados estruturados.
-6. Política de privacidade aprovada (LGPD). O site traz um aviso curto, em rascunho, junto ao formulário.
-7. Nomes, locais e anos dos projetos do portfólio, se um dia a empresa quiser legendas. Hoje as fotos aparecem sem legenda (pedido de 21/12/2026).
-8. Mais fotos da fábrica: equipe, corte, costura, acabamento. Só existe uma.
-9. Fotos de papéis de parede e de higienização de cortinas. Não há nenhuma; essas soluções aparecem só com texto.
-10. Confirmação de que as imagens baixadas do Instagram e os PNGs de 1086 × 1448 são fotos de obras entregues pela Decor e não renderizações ou imagens editadas por IA. Algumas têm aparência de edição forte. Se forem renderizações, devem sair do portfólio.
-11. Arquivo vetorial do logotipo (SVG ou PDF).
+1. Domínio de produção (para URLs canônicas, sitemap e Open Graph).
+2. Endereço completo da fábrica (rua, número, CEP), se a empresa quiser divulgar.
+3. E-mail comercial e telefone fixo, se houver.
+4. CNPJ e razão social, para rodapé e dados estruturados.
+5. Política de privacidade aprovada (LGPD). O site traz um aviso curto, em rascunho, junto ao formulário.
+6. Nomes, locais e anos dos projetos do portfólio, se um dia a empresa quiser legendas. Hoje as fotos aparecem sem legenda (pedido de 21/12/2026).
+7. Mais fotos da fábrica: equipe, corte, costura, acabamento. Só existe uma.
+8. Fotos de papéis de parede e de higienização de cortinas. Não há nenhuma; essas soluções aparecem só com texto.
+9. Confirmação de que as imagens baixadas do Instagram e os PNGs de 1086 × 1448 são fotos de obras entregues pela Decor e não renderizações ou imagens editadas por IA. Algumas têm aparência de edição forte. Se forem renderizações, devem sair do portfólio.
+10. Arquivo vetorial do logotipo (SVG ou PDF).
 
 ## 8. Restrições do negócio
 

@@ -43,8 +43,6 @@ export const site = {
   legalName: '',
   cnpj: '',
   partnerForm: {
-    /** Recebe POST com JSON. Pendente: o briefing não define destino. */
-    endpoint: process.env.NEXT_PUBLIC_PARTNER_FORM_ENDPOINT ?? '',
     /** Rascunho: aguarda aprovação da empresa e da política de privacidade (LGPD). */
     privacyNotice:
       'Usamos estes dados apenas para avaliar a parceria e retornar o contato com sua empresa.',

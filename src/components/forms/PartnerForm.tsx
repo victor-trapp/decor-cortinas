@@ -11,10 +11,9 @@ import {
   comercializaOptions,
   instalacaoOptions,
   partnerSchema,
+  partnerWhatsappHref,
   segmentoOptions,
-  submitPartnerApplication,
   type PartnerFormValues,
-  type SubmitResult,
 } from '@/lib/partner-form';
 
 type FieldProps = {
@@ -81,21 +80,14 @@ function ChoiceGroup({ name, legend, options, error, register, children }: Choic
   );
 }
 
-const messages: Record<SubmitResult, string> = {
-  sent: 'Recebemos o cadastro da sua empresa. Obrigado pelo interesse na parceria Decor.',
-  error: 'Não foi possível enviar agora. Confira sua conexão e tente de novo em alguns minutos.',
-  'not-configured': `Nada foi enviado: este formulário ainda não está conectado a um destino. Enquanto isso, fale com a Decor pelo Instagram ${site.instagram.handle}.`,
-};
-
 export function PartnerForm() {
   const uid = useId();
-  const [result, setResult] = useState<SubmitResult | null>(null);
+  const [whatsappHref, setWhatsappHref] = useState<string | null>(null);
   const {
     register,
     control,
     handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<PartnerFormValues>({
     resolver: zodResolver(partnerSchema),
     mode: 'onTouched',
@@ -112,25 +104,24 @@ export function PartnerForm() {
   const cargo = useWatch({ control, name: 'cargo' });
   const segmento = useWatch({ control, name: 'segmento' });
 
-  const onSubmit = handleSubmit(async (values) => {
-    setResult(null);
-    const outcome = await submitPartnerApplication(values);
-    setResult(outcome);
-    if (outcome === 'sent') reset();
+  // O navegador pode bloquear a aba nova (o do Instagram, por exemplo), por isso o link também aparece
+  // embaixo do botão.
+  const onSubmit = handleSubmit((values) => {
+    const href = partnerWhatsappHref(values);
+    setWhatsappHref(href);
+    window.open(href, '_blank', 'noopener,noreferrer');
   });
-
-  if (result === 'sent') {
-    return (
-      <div className="form-done" role="status">
-        <p className="statement">{messages.sent}</p>
-      </div>
-    );
-  }
 
   const id = (name: string) => `${uid}-${name}`;
 
   return (
-    <form className="partner-form" noValidate onSubmit={onSubmit} aria-describedby={id('privacy')}>
+    <form
+      className="partner-form"
+      noValidate
+      onSubmit={onSubmit}
+      onChange={() => setWhatsappHref(null)} // o link levaria as respostas antigas
+      aria-describedby={id('privacy')}
+    >
       <fieldset className="form-group">
         <legend className="form-group__legend">Identificação e contato</legend>
         <Field id={id('empresa')} label="Nome da empresa" error={errors.empresa}>
@@ -270,8 +261,8 @@ export function PartnerForm() {
         <p id={id('privacy')} className="partner-form__privacy">
           {site.partnerForm.privacyNotice}
         </p>
-        <button type="submit" className="btn btn--primary" disabled={isSubmitting}>
-          <span className="btn__label">{isSubmitting ? 'Enviando…' : 'Enviar cadastro'}</span>
+        <button type="submit" className="btn btn--primary">
+          <span className="btn__label">Enviar pelo WhatsApp</span>
           <ArrowRight
             className="btn__icon"
             data-direction="right"
@@ -280,13 +271,14 @@ export function PartnerForm() {
           />
         </button>
         <p className="partner-form__status" role="status" aria-live="polite">
-          {result ? messages[result] : ''}
-          {result === 'not-configured' && (
+          {whatsappHref && (
             <>
-              {' '}
-              <a href={site.instagram.url} rel="noopener noreferrer" target="_blank">
-                Abrir o Instagram
+              Seu cadastro está escrito no WhatsApp. Falta só tocar em enviar na conversa. Se ela
+              não abriu,{' '}
+              <a href={whatsappHref} rel="noopener noreferrer" target="_blank">
+                abra o WhatsApp por aqui
               </a>
+              .
             </>
           )}
         </p>

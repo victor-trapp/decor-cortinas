@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { site } from '@/config/site';
-import { isValidBrazilianPhone, onlyDigits } from './phone';
+import { whatsappMessages } from '@/config/site';
+import { isValidBrazilianPhone } from './phone';
+import { whatsappTextHref } from './whatsapp';
 
 // Opções exatamente como em "SUGESTÃO DE FORMULÁRIO B2B" no briefing.
 export const cargoOptions = [
@@ -54,31 +55,22 @@ export const partnerSchema = z.object({
 
 export type PartnerFormValues = z.infer<typeof partnerSchema>;
 
-export type SubmitResult = 'sent' | 'not-configured' | 'error';
-
 /**
- * Único ponto de envio do formulário de parceria. O destino vem de NEXT_PUBLIC_PARTNER_FORM_ENDPOINT
- * (ver .env.example). Sem destino configurado, nada é enviado e o formulário diz isso ao visitante.
- * Corpo: JSON com os campos do formulário, o WhatsApp só com dígitos, a origem e a data de envio.
+ * O cadastro vai pelo WhatsApp da empresa: este link abre a conversa com as respostas já escritas,
+ * e quem preencheu ainda precisa tocar em enviar. O site não recebe nem guarda nada.
  */
-export async function submitPartnerApplication(
-  values: PartnerFormValues,
-  endpoint: string = site.partnerForm.endpoint,
-): Promise<SubmitResult> {
-  if (!endpoint) return 'not-configured';
-  try {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        ...values,
-        whatsapp: onlyDigits(values.whatsapp),
-        origem: 'site: /parceiros',
-        enviadoEm: new Date().toISOString(),
-      }),
-    });
-    return response.ok ? 'sent' : 'error';
-  } catch {
-    return 'error';
-  }
+export function partnerWhatsappHref(values: PartnerFormValues): string {
+  const orOther = (choice: string, other?: string) =>
+    choice === 'Outro' && other ? `Outro (${other})` : choice;
+  const lines = [
+    ['Empresa', values.empresa],
+    ['Responsável', values.responsavel],
+    ['Cargo', orOther(values.cargo, values.cargoOutro)],
+    ['WhatsApp', values.whatsapp],
+    ['Segmento', orOther(values.segmento, values.segmentoOutro)],
+    ['Já comercializa cortinas de tecido', values.comercializa],
+    ['Instalação', values.instalacao],
+    ['Cidade ou região', values.cidade],
+  ].map(([label, value]) => `*${label}:* ${value}`);
+  return whatsappTextHref([whatsappMessages.parceria, '', ...lines].join('\n'));
 }
