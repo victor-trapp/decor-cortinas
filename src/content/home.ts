@@ -4,7 +4,7 @@
 export const homeContent = {
   hero: {
     title: 'A arte de vestir espaços com excelência.',
-    lead: 'Há 15 anos, a DECOR CORTINAS transforma ambientes com soluções personalizadas, tecidos selecionados e acabamentos que valorizam cada detalhe.',
+    lead: 'Há 15 anos, a Decor transforma ambientes com soluções personalizadas, tecidos selecionados e acabamentos que valorizam cada detalhe.',
     primary: { label: 'Conheça nossas soluções', href: '/para-sua-casa/' },
     secondary: { label: 'Seja nosso parceiro', href: '/parceiros/' },
   },
@@ -12,7 +12,7 @@ export const homeContent = {
     title: 'Nossa história é feita de detalhes.',
     lead: 'Unimos experiência, estrutura própria e sensibilidade estética para atender clientes e parceiros que buscam qualidade e sofisticação.',
     paragraphs: [
-      'A DECOR CORTINAS nasceu da paixão por transformar ambientes e da convicção de que cada espaço merece uma composição única.',
+      'A Decor nasceu da paixão por transformar ambientes e da convicção de que cada espaço merece uma composição única.',
       'Com 15 anos de experiência, construímos uma trajetória dedicada à confecção de cortinas sob medida, à personalização e ao cuidado com cada acabamento.',
       'Ao longo dessa história, ampliamos nossa estrutura, desenvolvemos nossa capacidade produtiva e construímos relações de confiança com clientes, arquitetos e empresas do mercado de interiores.',
     ],

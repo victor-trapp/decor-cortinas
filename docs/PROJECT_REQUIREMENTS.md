@@ -1,4 +1,4 @@
-# DECOR CORTINAS: requisitos do projeto
+# Decor: requisitos do projeto
 
 Levantamento feito a partir de `SITE DECOR CORTINAS.docx` (briefing de conteúdo), `CLAUDE.MD` (direção criativa e técnica), da pasta `LOGO DECOR/` (manual da marca) e da pasta `PROJETOS/` (fotos e vídeos). O texto do briefing é a fonte da verdade: os títulos e textos do site reproduzem o documento, com a página inicial resumida em 21/12/2026.
 
@@ -6,7 +6,7 @@ Levantamento feito a partir de `SITE DECOR CORTINAS.docx` (briefing de conteúdo
 
 | Item                 | Valor                                                                | Fonte                         |
 | -------------------- | -------------------------------------------------------------------- | ----------------------------- |
-| Nome                 | DECOR CORTINAS                                                       | briefing                      |
+| Nome                 | Decor                                                                | briefing                      |
 | Assinatura           | "A arte de vestir espaços com excelência."                           | briefing, seção 1             |
 | Experiência          | 15 anos                                                              | briefing, várias seções       |
 | Sede e fábrica       | Orleans, Santa Catarina                                              | briefing, seções 3 e 6        |
@@ -90,12 +90,12 @@ Mensagens iniciais do WhatsApp (`whatsappMessages` em `src/config/site.ts`): a d
 7. Nomes, locais e anos dos projetos do portfólio, se um dia a empresa quiser legendas. Hoje as fotos aparecem sem legenda (pedido de 21/12/2026).
 8. Mais fotos da fábrica: equipe, corte, costura, acabamento. Só existe uma.
 9. Fotos de papéis de parede e de higienização de cortinas. Não há nenhuma; essas soluções aparecem só com texto.
-10. Confirmação de que as imagens baixadas do Instagram e os PNGs de 1086 × 1448 são fotos de obras entregues pela DECOR e não renderizações ou imagens editadas por IA. Algumas têm aparência de edição forte. Se forem renderizações, devem sair do portfólio.
+10. Confirmação de que as imagens baixadas do Instagram e os PNGs de 1086 × 1448 são fotos de obras entregues pela Decor e não renderizações ou imagens editadas por IA. Algumas têm aparência de edição forte. Se forem renderizações, devem sair do portfólio.
 11. Arquivo vetorial do logotipo (SVG ou PDF).
 
 ## 8. Restrições do negócio
 
-- O modelo B2B fornece **exclusivamente cortinas de tecido sob medida**. Medição técnica, relacionamento com o cliente e instalação são do parceiro. A DECOR confecciona, entrega pronta para instalar e dá suporte técnico.
+- O modelo B2B fornece **exclusivamente cortinas de tecido sob medida**. Medição técnica, relacionamento com o cliente e instalação são do parceiro. A Decor confecciona, entrega pronta para instalar e dá suporte técnico.
 - A disponibilidade de atendimento e fornecimento é avaliada conforme a localização e as características de cada projeto: o site não promete cobertura.
 - Site institucional e de geração de contatos: sem preços, carrinho, pagamento ou área do cliente.
 - Nenhum número, depoimento, prêmio, cliente ou nome de projeto além do que está no briefing.

@@ -1,6 +1,6 @@
-# DECOR CORTINAS: site institucional
+# Decor: site institucional
 
-Site da DECOR CORTINAS (Orleans, SC): cinco páginas em português, abertura animada "The Curtain Reveal", portfólio com tela cheia e formulário de parceria B2B.
+Site da Decor (Orleans, SC): cinco páginas em português, abertura animada "The Curtain Reveal", portfólio com tela cheia e formulário de parceria B2B.
 
 Next.js 16 (App Router, exportação estática), React 19, TypeScript estrito, CSS com tokens, React Hook Form + Zod, Playwright.
 
@@ -106,4 +106,4 @@ Os originais ficam em `PROJETOS/` (fotos) e `LOGO DECOR/` (marca), **fora do Git
 
 1. Destino do formulário de parceria e aviso de privacidade aprovado.
 2. Domínio de produção.
-3. Confirmação de que todas as fotos de `PROJETOS/` são obras entregues pela DECOR (ver `docs/PROJECT_REQUIREMENTS.md` § 7).
+3. Confirmação de que todas as fotos de `PROJETOS/` são obras entregues pela Decor (ver `docs/PROJECT_REQUIREMENTS.md` § 7).

@@ -39,7 +39,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" data-overlay={overlay} data-scrolled={scrolled}>
       <div className="container site-header__inner">
-        <Link href="/" className="site-header__brand" aria-label="DECOR CORTINAS, página inicial">
+        <Link href="/" className="site-header__brand" aria-label="Decor, página inicial">
           <Logo alt="" height={58} />
         </Link>
         <nav className="site-nav" aria-label="Principal">

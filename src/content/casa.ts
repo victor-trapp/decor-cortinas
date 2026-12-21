@@ -5,7 +5,7 @@ export const casaContent = {
     title: 'Sua casa merece ser vestida com personalidade.',
     paragraphs: [
       'Acreditamos que cada ambiente merece escolhas que combinem estética, conforto e funcionalidade.',
-      'Na DECOR CORTINAS, oferecemos soluções personalizadas para valorizar a arquitetura, controlar a luminosidade e tornar os espaços ainda mais acolhedores.',
+      'Na Decor, oferecemos soluções personalizadas para valorizar a arquitetura, controlar a luminosidade e tornar os espaços ainda mais acolhedores.',
     ],
     cta: { label: 'Quero transformar meu ambiente' },
     image: 'quarto-floral',

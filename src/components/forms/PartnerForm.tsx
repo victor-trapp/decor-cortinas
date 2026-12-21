@@ -82,9 +82,9 @@ function ChoiceGroup({ name, legend, options, error, register, children }: Choic
 }
 
 const messages: Record<SubmitResult, string> = {
-  sent: 'Recebemos o cadastro da sua empresa. Obrigado pelo interesse na parceria DECOR.',
+  sent: 'Recebemos o cadastro da sua empresa. Obrigado pelo interesse na parceria Decor.',
   error: 'Não foi possível enviar agora. Confira sua conexão e tente de novo em alguns minutos.',
-  'not-configured': `Nada foi enviado: este formulário ainda não está conectado a um destino. Enquanto isso, fale com a DECOR pelo Instagram ${site.instagram.handle}.`,
+  'not-configured': `Nada foi enviado: este formulário ainda não está conectado a um destino. Enquanto isso, fale com a Decor pelo Instagram ${site.instagram.handle}.`,
 };
 
 export function PartnerForm() {

@@ -1,8 +1,8 @@
-# DECOR CORTINAS: sistema de design
+# Decor: sistema de design
 
 ## A ideia
 
-O site abre e fecha como as cortinas que a DECOR faz. O tecido azul se afasta e revela ambientes reais. Tudo deriva disso:
+O site abre e fecha como as cortinas que a Decor faz. O tecido azul se afasta e revela ambientes reais. Tudo deriva disso:
 
 - **The Curtain Reveal** na abertura da página inicial.
 - Imagens que se revelam do centro para as laterais (`data-reveal="curtain"`).

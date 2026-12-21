@@ -24,8 +24,8 @@ const jost = Jost({
 export const metadata: Metadata = {
   ...(site.url ? { metadataBase: new URL(site.url) } : {}),
   title: {
-    default: `${site.name} | ${site.tagline}`,
-    template: `%s | ${site.name}`,
+    default: `${site.tabName} | ${site.tagline}`,
+    template: `%s | ${site.tabName}`,
   },
   description: site.description,
   applicationName: site.name,

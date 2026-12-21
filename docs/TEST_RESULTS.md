@@ -1,4 +1,4 @@
-# DECOR CORTINAS: resultados de testes
+# Decor: resultados de testes
 
 Medido em 11/12/2026 sobre o build estático (`npm run build`, pasta `out/`) servido localmente com `npx serve out -l 4173 -c ../serve.json`.
 

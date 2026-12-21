@@ -9,7 +9,7 @@ type LogoProps = {
 // Dimensões dos arquivos gerados em public/logos (logotipo recortado).
 const LOGO_RATIO = 726 / 414;
 
-export function Logo({ tone = 'azul', className, height = 42, alt = 'DECOR CORTINAS' }: LogoProps) {
+export function Logo({ tone = 'azul', className, height = 42, alt = 'Decor' }: LogoProps) {
   return (
     <img
       className={className}

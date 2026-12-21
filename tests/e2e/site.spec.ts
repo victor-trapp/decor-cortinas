@@ -458,7 +458,7 @@ test.describe('parceiros', () => {
 
   test('perguntas frequentes abrem e fecham', async ({ page }) => {
     await page.goto('/parceiros/');
-    const question = page.getByText('A DECOR faz a medição e instalação para empresas parceiras?');
+    const question = page.getByText('A Decor faz a medição e instalação para empresas parceiras?');
     await question.click();
     await expect(page.getByText(/Nosso modelo B2B é voltado ao fornecimento/)).toBeVisible();
   });

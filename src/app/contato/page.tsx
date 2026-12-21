@@ -9,7 +9,7 @@ import { Frame } from '@/components/ui/Picture';
 export const metadata = pageMetadata({
   title: 'Contato',
   description:
-    'Fale com a DECOR CORTINAS: orçamento para sua casa ou parceria para sua empresa. Sede e fábrica em Orleans, Santa Catarina.',
+    'Fale com a Decor: orçamento para sua casa ou parceria para sua empresa. Sede e fábrica em Orleans, Santa Catarina.',
   path: '/contato/',
 });
 

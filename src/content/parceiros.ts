@@ -7,7 +7,7 @@ export const parceirosContent = {
     title: 'Sua empresa vende. Nossa fábrica confecciona.',
     paragraphs: [
       'Amplie as soluções oferecidas aos seus clientes com cortinas de tecido sob medida, produzidas por uma empresa com 15 anos de experiência e estrutura fabril própria.',
-      'A DECOR CORTINAS é sua parceira no fornecimento especializado de cortinas prontas para instalação.',
+      'A Decor é sua parceira no fornecimento especializado de cortinas prontas para instalação.',
     ],
     primary: { label: 'Quero ser parceiro', href: '#formulario' },
     secondary: { label: 'Entender como funciona', href: '#como-funciona' },
@@ -30,7 +30,7 @@ export const parceirosContent = {
   },
   process: {
     title: 'Cada empresa na sua especialidade. Um resultado construído em conjunto.',
-    lanes: { parceiro: 'Sua empresa', decor: 'DECOR' },
+    lanes: { parceiro: 'Sua empresa', decor: 'Decor' },
     steps: [
       {
         number: '01',
@@ -42,7 +42,7 @@ export const parceirosContent = {
         number: '02',
         who: 'decor',
         title: 'Nós oferecemos suporte especializado',
-        text: 'A DECOR auxilia com orientações sobre tecidos, modelos, acabamentos e informações necessárias à confecção.',
+        text: 'A Decor auxilia com orientações sobre tecidos, modelos, acabamentos e informações necessárias à confecção.',
       },
       {
         number: '03',
@@ -64,7 +64,7 @@ export const parceirosContent = {
       },
     ] satisfies { number: string; who: Responsible; title: string; text: string }[],
     noticeLabel: 'Informação importante',
-    notice: 'Nesse modelo, a DECOR fornece exclusivamente cortinas de tecido sob medida.',
+    notice: 'Nesse modelo, a Decor fornece exclusivamente cortinas de tecido sob medida.',
   },
   advantages: {
     title: 'A estrutura de uma fábrica. A atenção de quem conhece cada detalhe.',
@@ -95,7 +95,7 @@ export const parceirosContent = {
     title: 'Perguntas frequentes',
     items: [
       {
-        question: 'A DECOR faz a medição e instalação para empresas parceiras?',
+        question: 'A Decor faz a medição e instalação para empresas parceiras?',
         answer:
           'Não. Nosso modelo B2B é voltado ao fornecimento das cortinas prontas. A medição técnica e a instalação são realizadas pelo parceiro.',
       },
@@ -114,7 +114,7 @@ export const parceirosContent = {
   closing: {
     title: 'Vamos construir grandes projetos juntos?',
     text: 'Queremos conhecer seu negócio e apresentar as possibilidades de uma parceria duradoura.',
-    formTitle: 'Quero ser parceiro DECOR',
+    formTitle: 'Quero ser parceiro Decor',
     whatsappLabel: 'Conversar pelo WhatsApp',
   },
 } as const;

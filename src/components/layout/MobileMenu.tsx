@@ -65,7 +65,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
       <div className="mobile-menu__panel mobile-menu__panel--right" aria-hidden="true" />
       <div className="mobile-menu__content">
         <div className="mobile-menu__top">
-          <Logo tone="areia" height={36} alt="DECOR CORTINAS" />
+          <Logo tone="areia" height={36} alt="Decor" />
           <button type="button" className="mobile-menu__close" onClick={onClose}>
             Fechar
             <X aria-hidden="true" strokeWidth={1.5} />

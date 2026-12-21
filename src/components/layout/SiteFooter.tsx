@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="container">
         <div className="site-footer__mast">
           <div className="site-footer__brand">
-            <Logo tone="areia" height={120} alt="DECOR CORTINAS" />
+            <Logo tone="areia" height={120} alt="Decor" />
             <p className="site-footer__line">{site.footerLine}</p>
           </div>
           <div className="site-footer__cols">

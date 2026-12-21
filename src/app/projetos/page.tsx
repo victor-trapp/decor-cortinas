@@ -6,7 +6,7 @@ import { ButtonLink } from '@/components/ui/ButtonLink';
 export const metadata = pageMetadata({
   title: 'Nossos projetos',
   description:
-    'Ambientes vestidos pela DECOR CORTINAS: cortinas sob medida e persianas em projetos residenciais e comerciais.',
+    'Ambientes vestidos pela Decor: cortinas sob medida e persianas em projetos residenciais e comerciais.',
   path: '/projetos/',
 });
 

@@ -1,16 +1,18 @@
 /**
- * Configuração central da DECOR CORTINAS.
+ * Configuração central da Decor.
  * Tudo o que é dado da empresa fica aqui. Componentes nunca repetem contatos à mão.
  * Valores vazios ('') são informações que a empresa ainda não forneceu: ver docs/PROJECT_REQUIREMENTS.md § 7.
  */
 
 export const site = {
-  name: 'DECOR CORTINAS',
-  shortName: 'DECOR',
+  name: 'Decor',
+  /** Só no título da aba do navegador. No resto do site a marca é "Decor". */
+  tabName: 'DECOR CORTINAS',
+  shortName: 'Decor',
   tagline: 'A arte de vestir espaços com excelência.',
   footerLine: '15 anos vestindo ambientes com excelência.',
   description:
-    'Há 15 anos, a DECOR CORTINAS transforma ambientes com cortinas sob medida, persianas, papéis de parede e higienização de cortinas. Fábrica própria em Orleans, Santa Catarina.',
+    'Há 15 anos, a Decor transforma ambientes com cortinas sob medida, persianas, papéis de parede e higienização de cortinas. Fábrica própria em Orleans, Santa Catarina.',
   locale: 'pt-BR',
   /** Domínio de produção. Sem ele o site não emite URL canônica. */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? '').replace(/\/$/, ''),
@@ -62,7 +64,7 @@ export const mainNav: NavItem[] = [
 export const whatsappMessages = {
   casa: 'Olá! Vim pelo site e quero transformar um ambiente da minha casa.',
   orcamento: 'Olá! Vim pelo site e gostaria de solicitar um orçamento.',
-  conversa: 'Olá! Vim pelo site e gostaria de conversar com a equipe DECOR.',
+  conversa: 'Olá! Vim pelo site e gostaria de conversar com a equipe Decor.',
   /** Texto pedido pela empresa para quem chega como parceiro (B2B). */
   parceria:
     'Olá! Vim pelo site e gostaria de saber mais informações sobre o modelo de fornecimento de cortinas sob medida para empresas do setor.',

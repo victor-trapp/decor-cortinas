@@ -14,7 +14,7 @@ export const contatoContent = {
   partner: {
     title: 'Vamos construir grandes projetos juntos?',
     text: 'Queremos conhecer seu negócio e apresentar as possibilidades de uma parceria duradoura.',
-    cta: { label: 'Quero ser parceiro DECOR', href: '/parceiros/#formulario' },
+    cta: { label: 'Quero ser parceiro Decor', href: '/parceiros/#formulario' },
     whatsappLabel: 'Conversar pelo WhatsApp',
   },
   channels: {
