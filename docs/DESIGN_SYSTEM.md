@@ -85,9 +85,9 @@ Regras: só `transform`, `opacity` e `clip-path`; o `clip-path` da revelação f
 - A barra atrasa em relação ao trilho (`skewX`, até 4 graus) e assenta no fim.
 - Uma camada de composição por folha. Não aninhar elementos animados aqui: em máquina sem placa de vídeo isso derruba os quadros.
 - O logotipo areia aparece na emenda e some antes da abertura.
-- A foto assenta de 106% para 100%, depois que o tecido saiu quase todo.
-- O título sobe palavra por palavra; depois texto, botões e navegação.
-- `pointer-events: none` o tempo todo; qualquer clique, toque, rolagem ou tecla pula a abertura. Quem pula vê o texto na hora. A repetição de uma tecla presa (F5, Ctrl+R) não conta.
+- Menu, título, texto e botões ficam prontos atrás do tecido, sem esperar a cortina: como ela toca a cada carregamento, a espera fazia o site parecer lento (menu aos 3,9 s; antes, 0,1 s ao recarregar).
+- Só a cortina se mexe durante a abertura. O zoom da foto (106% para 100%) roda apenas quando a cortina não toca.
+- `pointer-events: none` o tempo todo; qualquer clique, toque, rolagem ou tecla pula a abertura. A repetição de uma tecla presa (F5, Ctrl+R) não conta.
 - Fica na raiz da página inicial (`src/app/page.tsx`), fora das seções: ao recarregar no meio da página, cobre a tela toda.
 
 ## Componentes

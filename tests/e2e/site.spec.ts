@@ -239,6 +239,10 @@ test.describe('The Curtain Reveal', () => {
     await page.reload();
     await expect(page.locator('html')).toHaveClass(/intro-play/);
     await expect(page.locator('.curtain')).toBeVisible();
+    // O menu não espera a cortina: já está pronto atrás dela.
+    expect(await page.locator('.site-header').evaluate((el) => getComputedStyle(el).opacity)).toBe(
+      '1',
+    );
     await expect(page.locator('.curtain')).toBeHidden({ timeout: 7000 });
   });
 
