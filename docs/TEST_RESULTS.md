@@ -30,7 +30,7 @@ Ambiente: Ubuntu 24.04, 4 núcleos, Node 20.19, Next.js 16.5.1, Playwright 1.66 
 - todas as imagens visíveis carregam e todas têm `alt` definido;
 - com movimento ligado, rolando como um visitante: a cada parada, tudo que está na tela abriu e suas imagens já foram pedidas; no fim, toda imagem pedida carregou e nenhuma ficou recortada;
 - verificação axe com as regras WCAG 2.0, 2.1 e 2.2 nível A e AA;
-- The Curtain Reveal: toca na primeira visita à página inicial, não repete ao recarregar, não toca se a sessão começou em outra página, não toca com movimento reduzido e o conteúdo aparece sem JavaScript;
+- The Curtain Reveal: toca ao abrir a página inicial e a cada recarga, não toca ao voltar por um link do site, não é pulada pela tecla presa de um F5, sai da tela no prazo mesmo que a animação trave, não toca com movimento reduzido e o conteúdo aparece sem JavaScript;
 - navegação principal por todas as páginas, no desktop e pelo menu do celular;
 - menu do celular abre e fecha com Esc, e o botão dentro dele tem contraste de pelo menos 4,5:1;
 - galeria: abre em tela cheia, troca pelas setas do teclado, fecha com Esc e devolve o foco ao botão que a abriu;

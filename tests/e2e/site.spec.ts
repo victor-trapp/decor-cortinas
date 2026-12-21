@@ -228,23 +228,52 @@ test.describe('contato', () => {
 });
 
 test.describe('The Curtain Reveal', () => {
-  test('toca na primeira visita da sessão e não repete', async ({ page }) => {
+  test('toca ao abrir a página inicial e de novo a cada recarga', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveClass(/intro-play/);
     await expect(page.locator('.curtain')).toBeVisible();
     // O conteúdo existe por baixo desde o início.
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.curtain')).toBeHidden({ timeout: 4000 });
+    await expect(page.locator('.curtain')).toBeHidden({ timeout: 7000 });
 
     await page.reload();
+    await expect(page.locator('html')).toHaveClass(/intro-play/);
+    await expect(page.locator('.curtain')).toBeVisible();
+    await expect(page.locator('.curtain')).toBeHidden({ timeout: 7000 });
+  });
+
+  test('sai da tela no prazo mesmo que a animação trave', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForFunction(() => window.__decorReady === true);
+    await page.evaluate(() => document.getAnimations().forEach((a) => a.pause()));
+    await expect(page.locator('.curtain')).toBeVisible();
+    await expect(page.locator('.curtain')).toBeHidden({ timeout: 7000 });
+    await expect(page.locator('.site-header')).toHaveCSS('opacity', '1');
+  });
+
+  test('não toca ao voltar para o início por um link do site', async ({ page }) => {
+    await page.goto('/projetos/');
+    await page.waitForFunction(() => window.__decorReady === true);
+    await page.locator('.site-header a[href="/"]').first().click();
+    await expect(page.locator('h1')).toHaveText(pages[0]!.h1);
     await expect(page.locator('html')).not.toHaveClass(/intro-play/);
     await expect(page.locator('.curtain')).toBeHidden();
   });
 
-  test('não toca se a visita começou em outra página', async ({ page }) => {
-    await page.goto('/projetos/');
+  test('a tecla ainda apertada de um F5 não pula a abertura; um toque novo pula', async ({
+    page,
+  }) => {
     await page.goto('/');
-    await expect(page.locator('html')).not.toHaveClass(/intro-play/);
+    await page.waitForFunction(() => window.__decorReady === true);
+    const press = (repeat: boolean) =>
+      page.evaluate(
+        (r) => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'F5', repeat: r })),
+        repeat,
+      );
+    await press(true);
+    await expect(page.locator('html')).not.toHaveClass(/intro-skip/);
+    await press(false);
+    await expect(page.locator('html')).toHaveClass(/intro-skip/);
   });
 
   test.describe('com movimento reduzido', () => {
@@ -300,7 +329,6 @@ test.describe('botões', () => {
       page,
       isMobile,
     }) => {
-      await page.goto('/projetos/');
       await page.goto('/');
       await page.waitForFunction(() => window.__decorReady === true);
       if (isMobile) await page.getByRole('button', { name: 'Menu' }).click();
@@ -319,7 +347,6 @@ test.describe('botões', () => {
     test(`clicar na foto do painel ${index + 1} da página inicial abre ${path}`, async ({
       page,
     }) => {
-      await page.goto('/projetos/');
       await page.goto('/');
       const panel = page.locator('.journey').nth(index);
       await panel.scrollIntoViewIfNeeded();

@@ -89,19 +89,11 @@
   grid-column: 1 / span 8;
 }
 
-.structure__closing {
-  grid-column: 9 / -1;
-  align-self: end;
-  max-width: 40ch;
-  color: var(--color-navy-muted);
-}
-
 @media (max-width: 60em) {
   .structure__head,
   .structure__figure,
   .structure__text,
-  .structure__statement .statement,
-  .structure__closing {
+  .structure__statement .statement {
     grid-column: 1 / -1;
   }
 }

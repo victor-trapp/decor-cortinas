@@ -3,7 +3,7 @@ import { homeContent } from '@/content/home';
 import { Frame } from '@/components/ui/Picture';
 
 export function HomeHistory() {
-  const { history, hero } = homeContent;
+  const { history } = homeContent;
   return (
     <section className="section history" aria-labelledby="history-title">
       <div className="container history__grid">
@@ -12,7 +12,7 @@ export function HomeHistory() {
             {history.title}
           </h2>
           <p className="lead" data-reveal style={{ '--i': 1 } as CSSProperties}>
-            {hero.leadSecond}
+            {history.lead}
           </p>
           <div className="prose" data-reveal style={{ '--i': 2 } as CSSProperties}>
             {history.paragraphs.map((p) => (

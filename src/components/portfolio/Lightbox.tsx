@@ -6,7 +6,6 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 export type LightboxItem = {
   id: string;
   alt: string;
-  caption: string;
   widths: number[];
   width: number;
   height: number;
@@ -111,7 +110,6 @@ export function Lightbox({ listId, items }: { listId: string; items: LightboxIte
             </picture>
           </div>
           <div className="lightbox__bar">
-            <p className="lightbox__caption">{item.caption}</p>
             <p className="lightbox__count num" aria-live="polite">
               {(index ?? 0) + 1} de {count}
             </p>

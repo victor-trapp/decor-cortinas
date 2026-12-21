@@ -90,9 +90,6 @@ export default function ContatoPage() {
           </div>
           <figure className="channels__figure">
             <Frame id="fabrica" ratio="4 / 3" sizes="(min-width: 60em) 50vw, 100vw" />
-            <figcaption className="caption">
-              Fábrica da DECOR CORTINAS em Orleans, Santa Catarina
-            </figcaption>
           </figure>
         </div>
       </section>

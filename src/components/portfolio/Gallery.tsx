@@ -63,7 +63,6 @@ export function Gallery({
     return {
       id: media.id,
       alt: media.alt,
-      caption: item.caption,
       widths: media.widths,
       width: media.width,
       height: media.height,
@@ -112,7 +111,6 @@ export function Gallery({
                   </span>
                   <span className="visually-hidden">Ampliar imagem</span>
                 </button>
-                <figcaption className="caption">{item.caption}</figcaption>
               </figure>
             </li>
           );

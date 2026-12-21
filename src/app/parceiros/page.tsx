@@ -115,9 +115,6 @@ export default function ParceirosPage() {
           </h2>
           <figure className="advantages__figure">
             <Frame id="fabrica" ratio="4 / 3" sizes="(min-width: 60em) 46vw, 100vw" />
-            <figcaption className="caption">
-              Fábrica da DECOR CORTINAS em Orleans, Santa Catarina
-            </figcaption>
           </figure>
           <dl className="advantages__list">
             {first && (

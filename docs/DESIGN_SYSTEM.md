@@ -23,7 +23,7 @@ Valores do cartão de cores da marca (`LOGO DECOR/CORES.png`), convertidos para 
 | Papel              | `--color-paper`     | `oklch(97.4% 0.006 241)`             | fundo, branco frio puxado para o azul                                             |
 | Papel 2 e 3        | `--color-paper-2/3` |                                      | faixas tonais (formulário, processo B2B)                                          |
 | Tinta              | `--color-ink`       | `oklch(21% 0.04 241)`                | texto corrido (16,4:1 sobre o papel)                                              |
-| Apoio              | `--color-muted`     | `oklch(49% 0.03 241)`                | legendas e rótulos (5,8:1)                                                        |
+| Apoio              | `--color-muted`     | `oklch(49% 0.03 241)`                | rótulos (5,8:1)                                                                   |
 
 **Postura:** comprometida. O azul ocupa cerca de 40% de cada página em campos inteiros (estrutura, atendimento, onde estamos, vantagens, rodapé). A areia nunca é fundo de seção: o briefing pede que o bege não domine.
 
@@ -56,7 +56,7 @@ Cantos retos (raio 0) em botões, campos e imagens: arquitetura, não aplicativo
 ## Fotografia
 
 - Fotos reais da empresa em todos os espaços, sempre grandes: meia tela ou mais, ou de ponta a ponta.
-- Legendas descrevem o ambiente. Nada de nomes de projeto inventados.
+- Fotos sem legenda, no site inteiro (pedido de 21/12/2026). O que se vê fica no `alt`, para leitores de tela.
 - Direção de arte na abertura: recorte horizontal no desktop, vertical no celular (`media-sources.json`, campo `crops`).
 - Fotos de fábrica: só a real (`fabrica`). Não usar fotos genéricas de indústria.
 - No celular, o texto da abertura fica sobre a foto, como no desktop. Não empilhar foto e texto na abertura.
@@ -64,13 +64,13 @@ Cantos retos (raio 0) em botões, campos e imagens: arquitetura, não aplicativo
 
 ## Movimento
 
-| Peça                                 | Duração                                     | Curva                                                          |
-| ------------------------------------ | ------------------------------------------- | -------------------------------------------------------------- |
-| Abertura (cortina)                   | cerca de 2,6 s no desktop, 2,2 s no celular | `--ease-fabric` (sai devagar, corre solta, assenta sem tranco) |
-| Revelação de imagem                  | 1,7 s                                       | `--ease-fabric`                                                |
-| Revelação de texto                   | 1,2 s, 90 ms entre blocos                   | `--ease-soft`                                                  |
-| Menu do celular                      | 0,6 s                                       | `--ease-fabric`                                                |
-| Respostas curtas (cor, borda, ícone) | 120 a 420 ms                                | `--ease-out`                                                   |
+| Peça                                 | Duração                   | Curva                                                                                   |
+| ------------------------------------ | ------------------------- | --------------------------------------------------------------------------------------- |
+| Abertura (cortina)                   | cerca de 4,6 s            | `--ease-curtain` (mais espalhada que a `--ease-fabric`, para o movimento parecer lento) |
+| Revelação de imagem                  | 1,7 s                     | `--ease-fabric` (sai devagar, corre solta, assenta sem tranco)                          |
+| Revelação de texto                   | 1,2 s, 90 ms entre blocos | `--ease-soft`                                                                           |
+| Menu do celular                      | 0,6 s                     | `--ease-fabric`                                                                         |
+| Respostas curtas (cor, borda, ícone) | 120 a 420 ms              | `--ease-out`                                                                            |
 
 Regras: só `transform`, `opacity` e `clip-path`; o `clip-path` da revelação fica na `<picture>`, nunca no elemento observado (o Chromium aplica o recorte do próprio alvo ao `IntersectionObserver`, e uma moldura fechada nunca "entraria" na tela); uma linguagem de revelação no site inteiro; nada de parallax, cursor personalizado ou rolagem sequestrada. Com `prefers-reduced-motion: reduce`, a abertura não toca e tudo aparece no estado final. Sem JavaScript, tudo aparece pronto.
 
@@ -78,16 +78,17 @@ Regras: só `transform`, `opacity` e `clip-path`; o `clip-path` da revelação f
 
 ### The Curtain Reveal
 
-- Ligada por um script inline no `<head>` (`src/app/layout.tsx`): só na primeira visita da sessão, só se a visita começar pela página inicial, nunca com movimento reduzido.
-- Duas camadas, como numa janela de verdade: o tecido azul na frente e o voil translúcido atrás, que abre 0,14 s depois e deixa a luz entrar aos poucos.
+- Ligada por um script inline no `<head>` (`src/app/layout.tsx`): toda vez que a página inicial é aberta ou recarregada, nunca com movimento reduzido. Voltar para o início por um link do site não toca de novo.
+- Duas camadas, como numa janela de verdade: o tecido azul na frente e o voil translúcido atrás, que abre 0,2 s depois e deixa a luz entrar aos poucos.
 - As dobras são gradientes sobrepostos (períodos diferentes, para não parecerem regulares); o azul leva uma trama fina de ruído SVG.
-- Cada folha faz um movimento só, do começo ao fim: correr (`translate`) e franzir (`scale`) têm a mesma duração e a mesma curva. A versão anterior franzia, parava e depois saía: a borda caía a 50 px/s no meio do caminho e terminava a 5.200 px/s, e era isso que parecia travado. Agora a velocidade sobe e desce uma vez, com pico de 1.600 px/s.
+- Cada folha faz um movimento só, do começo ao fim: correr (`translate`) e franzir (`scale`) têm a mesma duração e a mesma curva. A versão anterior franzia, parava e depois saía: a borda caía a 50 px/s no meio do caminho e terminava a 5.200 px/s, e era isso que parecia travado. Agora a velocidade sobe e desce uma vez.
 - A barra atrasa em relação ao trilho (`skewX`, até 4 graus) e assenta no fim.
 - Uma camada de composição por folha. Não aninhar elementos animados aqui: em máquina sem placa de vídeo isso derruba os quadros.
 - O logotipo areia aparece na emenda e some antes da abertura.
 - A foto assenta de 106% para 100%, depois que o tecido saiu quase todo.
 - O título sobe palavra por palavra; depois texto, botões e navegação.
-- `pointer-events: none` o tempo todo; qualquer clique, toque, rolagem ou tecla pula a abertura.
+- `pointer-events: none` o tempo todo; qualquer clique, toque, rolagem ou tecla pula a abertura. Quem pula vê o texto na hora. A repetição de uma tecla presa (F5, Ctrl+R) não conta.
+- Fica na raiz da página inicial (`src/app/page.tsx`), fora das seções: ao recarregar no meio da página, cobre a tela toda.
 
 ## Componentes
 

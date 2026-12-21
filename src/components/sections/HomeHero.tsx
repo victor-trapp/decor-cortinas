@@ -2,7 +2,6 @@ import { Fragment, type CSSProperties } from 'react';
 import { homeContent } from '@/content/home';
 import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Picture } from '@/components/ui/Picture';
-import { CurtainReveal } from '@/components/motion/CurtainReveal';
 
 export function HomeHero() {
   const { hero } = homeContent;
@@ -32,7 +31,6 @@ export function HomeHero() {
           </ButtonLink>
         </div>
       </div>
-      <CurtainReveal />
     </section>
   );
 }

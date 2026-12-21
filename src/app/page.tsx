@@ -1,6 +1,7 @@
 import { homeContent } from '@/content/home';
 import { pageMetadata } from '@/lib/seo';
 import { site } from '@/config/site';
+import { CurtainReveal } from '@/components/motion/CurtainReveal';
 import { HomeHero } from '@/components/sections/HomeHero';
 import { HomeHistory } from '@/components/sections/HomeHistory';
 import { HomeStructure } from '@/components/sections/HomeStructure';
@@ -15,6 +16,8 @@ export default function HomePage() {
   const { closing } = homeContent;
   return (
     <>
+      {/* Fora das seções: ao recarregar no meio da página, a cortina cobre tudo, não só a abertura. */}
+      <CurtainReveal />
       <HomeHero />
       <HomeHistory />
       <HomeStructure />

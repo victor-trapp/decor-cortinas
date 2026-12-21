@@ -108,6 +108,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   /* Tecido: sai devagar, corre solto e assenta sem tranco. */
   --ease-fabric: cubic-bezier(0.45, 0.02, 0.16, 1);
+  /* Só a abertura: a --ease-fabric faz quase todo o caminho no começo, e a cortina parecia rápida
+     mesmo com duração longa. Esta espalha o movimento. */
+  --ease-curtain: cubic-bezier(0.45, 0.05, 0.45, 1);
   /* Texto e imagem que surgem: sem o arranque brusco da --ease-out, que é para respostas curtas. */
   --ease-soft: cubic-bezier(0.3, 0.2, 0.12, 1);
   --dur-short: 220ms;

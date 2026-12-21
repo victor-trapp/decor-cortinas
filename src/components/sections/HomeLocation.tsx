@@ -13,9 +13,7 @@ export function HomeLocation() {
             <span className="line">{first}.</span> <span className="line">{second}</span>
           </h2>
           <div className="prose" data-reveal style={{ '--i': 1 } as CSSProperties}>
-            {location.paragraphs.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+            <p>{location.text}</p>
           </div>
           <p className="location__note" data-reveal style={{ '--i': 2 } as CSSProperties}>
             {location.availability}

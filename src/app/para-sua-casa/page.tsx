@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react';
 import { casaContent } from '@/content/casa';
-import { portfolio } from '@/content/portfolio';
 import { pageMetadata } from '@/lib/seo';
 import { PageHero } from '@/components/sections/PageHero';
 import { ButtonLink } from '@/components/ui/ButtonLink';
@@ -12,8 +11,6 @@ export const metadata = pageMetadata({
     'Cortinas sob medida, persianas, papéis de parede e higienização de cortinas para transformar seus ambientes com conforto, personalidade e elegância.',
   path: '/para-sua-casa/',
 });
-
-const captionFor = (id: string) => portfolio.find((p) => p.image === id)?.caption ?? '';
 
 export default function ParaSuaCasaPage() {
   const { hero, solutions, solutionsTitle, process, portfolio: gallery, closing } = casaContent;
@@ -129,7 +126,6 @@ export default function ParaSuaCasaPage() {
                   sizes="(min-width: 60em) 20vw, 70vw"
                   index={i}
                 />
-                <figcaption className="caption">{captionFor(id)}</figcaption>
               </figure>
             </li>
           ))}

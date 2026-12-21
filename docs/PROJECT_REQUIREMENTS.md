@@ -1,6 +1,6 @@
 # DECOR CORTINAS: requisitos do projeto
 
-Levantamento feito a partir de `SITE DECOR CORTINAS.docx` (briefing de conteúdo), `CLAUDE.MD` (direção criativa e técnica), da pasta `LOGO DECOR/` (manual da marca) e da pasta `PROJETOS/` (fotos e vídeos). O texto do briefing é a fonte da verdade: os títulos e textos do site reproduzem o documento.
+Levantamento feito a partir de `SITE DECOR CORTINAS.docx` (briefing de conteúdo), `CLAUDE.MD` (direção criativa e técnica), da pasta `LOGO DECOR/` (manual da marca) e da pasta `PROJETOS/` (fotos e vídeos). O texto do briefing é a fonte da verdade: os títulos e textos do site reproduzem o documento, com a página inicial resumida em 21/12/2026.
 
 ## 1. Informações verificadas
 
@@ -36,6 +36,8 @@ Navegação (briefing): Início | Para sua casa | Projetos | Seja parceiro | Con
 
 Todo o texto do briefing foi transcrito em `src/content/*.ts`, separado por página. Nenhum texto institucional foi inventado. Ajustes feitos: hierarquia (título, subtítulo, parágrafo) e quebra de parágrafos; o sentido das frases não mudou.
 
+Em 21/12/2026 os textos da página inicial foram resumidos a pedido: saíram as frases repetidas sobre experiência e estrutura. A seção "Nossa história" mantém o texto completo; os "15 anos" aparecem nela, na abertura e no rodapé.
+
 Rótulos de interface que o briefing não define e que foram escritos para o site (podem ser revistos pela empresa): "Abrir imagem", "Fechar", "Anterior", "Próxima", "Menu", as mensagens de validação do formulário e o aviso de privacidade (ver seção 7).
 
 Mensagens iniciais do WhatsApp (`whatsappMessages` em `src/config/site.ts`): a de parceiros segue o texto pedido pela empresa ("gostaria de saber mais informações sobre o modelo de fornecimento de cortinas sob medida para empresas do setor") e abre pelo formulário de Parceiros e pelo caminho "Para sua empresa" em Contato. As de clientes (casa, orçamento, conversa) foram escritas para o site e podem ser revistas pela empresa.
@@ -61,7 +63,7 @@ Mensagens iniciais do WhatsApp (`whatsappMessages` em `src/config/site.ts`): a d
 
 ## 5. Interações exigidas
 
-- Abertura "The Curtain Reveal": cortinas se abrem e revelam a foto da abertura; 1,5 a 2,5 s; uma vez por sessão; versão reduzida no celular; respeita `prefers-reduced-motion`; nunca bloqueia o conteúdo.
+- Abertura "The Curtain Reveal": cortinas se abrem e revelam a foto da abertura; cerca de 4,6 s; toca toda vez que a página inicial é aberta ou recarregada (pedido de 21/12/2026; o briefing pedia 1,5 a 2,5 s e uma vez por sessão); versão reduzida no celular; respeita `prefers-reduced-motion`; nunca bloqueia o conteúdo.
 - Revelação de texto e imagem ao rolar, discreta.
 - Menu móvel acessível.
 - Galeria com tela cheia (lightbox), navegação por teclado e gesto de deslizar.
@@ -85,7 +87,7 @@ Mensagens iniciais do WhatsApp (`whatsappMessages` em `src/config/site.ts`): a d
 4. E-mail comercial e telefone fixo, se houver.
 5. CNPJ e razão social, para rodapé e dados estruturados.
 6. Política de privacidade aprovada (LGPD). O site traz um aviso curto, em rascunho, junto ao formulário.
-7. Nomes, locais e anos dos projetos do portfólio, se a empresa quiser legendas por projeto. Hoje as legendas descrevem apenas o ambiente.
+7. Nomes, locais e anos dos projetos do portfólio, se um dia a empresa quiser legendas. Hoje as fotos aparecem sem legenda (pedido de 21/12/2026).
 8. Mais fotos da fábrica: equipe, corte, costura, acabamento. Só existe uma.
 9. Fotos de papéis de parede e de higienização de cortinas. Não há nenhuma; essas soluções aparecem só com texto.
 10. Confirmação de que as imagens baixadas do Instagram e os PNGs de 1086 × 1448 são fotos de obras entregues pela DECOR e não renderizações ou imagens editadas por IA. Algumas têm aparência de edição forte. Se forem renderizações, devem sair do portfólio.

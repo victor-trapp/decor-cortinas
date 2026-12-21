@@ -564,12 +564,6 @@
   pointer-events: none;
 }
 
-.caption {
-  margin-top: var(--space-sm);
-  font-size: var(--text-xs);
-  color: var(--color-muted);
-}
-
 /* ---------- Revelação ao rolar (uma só linguagem: a cortina que se abre) ---------- */
 .js [data-reveal] {
   opacity: 0;

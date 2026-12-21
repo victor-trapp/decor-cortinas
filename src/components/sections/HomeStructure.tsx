@@ -26,21 +26,13 @@ export function HomeStructure() {
           >
             <Picture id="fabrica" sizes="(min-width: 60em) 62vw, 100vw" />
           </div>
-          <figcaption className="caption">
-            Fábrica da DECOR CORTINAS em Orleans, Santa Catarina
-          </figcaption>
         </figure>
         <div className="prose structure__text" data-reveal>
-          {structure.paragraphs.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
+          <p>{structure.text}</p>
         </div>
         <div className="structure__statement">
           <p className="statement" data-reveal>
             {structure.statement}
-          </p>
-          <p className="structure__closing" data-reveal style={{ '--i': 1 } as CSSProperties}>
-            {structure.closing}
           </p>
         </div>
       </div>

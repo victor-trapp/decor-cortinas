@@ -92,7 +92,7 @@ Os originais ficam em `PROJETOS/` (fotos) e `LOGO DECOR/` (marca), **fora do Git
 3. Rode `npm run images` (gera só o que falta; `npm run images -- --force` regera tudo).
 4. Use o `id` onde quiser: no portfólio (`src/content/portfolio.ts`) ou nas páginas (`src/content/*.ts`).
 
-**Portfólio:** a ordem de `src/content/portfolio.ts` é a ordem da galeria; o layout editorial (linhas 7+5, 4+4+4, 5+7) é calculado sozinho. Os campos `project`, `location` e `year` estão prontos para quando a empresa quiser legendas por projeto.
+**Portfólio:** a ordem de `src/content/portfolio.ts` é a ordem da galeria; o layout editorial (linhas 7+5, 4+4+4, 5+7) é calculado sozinho. As fotos aparecem sem legenda.
 
 **Mapa:** os contornos vêm das malhas do IBGE. Para regerar: baixe os GeoJSON (ver comentário em `scripts/build-map.mjs`) e rode `node scripts/build-map.mjs <pasta>`.
 

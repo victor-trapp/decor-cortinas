@@ -1,16 +1,16 @@
 /* The Curtain Reveal e a abertura da página inicial.
  *
- * Como funciona: um script inline no <head> adiciona .intro-play ao <html> só na primeira visita da
- * sessão à página inicial (e nunca com prefers-reduced-motion). Toda a sequência é CSS: começa no
+ * Como funciona: um script inline no <head> adiciona .intro-play ao <html> toda vez que a página
+ * inicial é carregada (e nunca com prefers-reduced-motion). Toda a sequência é CSS: começa no
  * primeiro paint, não espera o JavaScript do React e não bloqueia nada (pointer-events: none).
  * Sem JavaScript, .intro-play nunca existe e a página aparece pronta.
  *
- * Linha do tempo (desktop, cerca de 2,6 s):
+ * Linha do tempo (desktop, cerca de 4,6 s; no celular, 0,1 s a menos):
  *   0,10 a 0,55 s  logotipo surge na emenda das cortinas
  *   0,70 a 1,00 s  logotipo some
- *   0,70 a 2,40 s  o tecido azul abre
- *   0,84 a 2,64 s  o voil vem atrás e deixa a luz entrar
- *   1,40 a 2,90 s  título, depois texto, botões e navegação
+ *   0,70 a 4,30 s  o tecido azul abre (metade do caminho em 2,30 s)
+ *   0,90 a 4,60 s  o voil vem atrás e deixa a luz entrar
+ *   2,40 a 4,10 s  título, depois texto, botões e navegação
  *
  * O que faz o movimento fluir: cada folha tem uma curva só, do começo ao fim. Correr (translate) e
  * franzir (scaleX) usam a mesma duração e a mesma curva, então a borda nunca para no caminho. A barra
@@ -20,28 +20,30 @@
 :root {
   --fold: 74px;
   --curtain-delay: 0.7s;
-  --curtain-dur: 1.7s;
-  --voil-lag: 0.14s;
-  --voil-dur: 1.8s;
+  --curtain-dur: 3.6s;
+  --voil-lag: 0.2s;
+  --voil-dur: 3.7s;
   --intro-text: 0.12s;
 }
 
 .intro-play {
-  --intro-text: 1.4s;
+  --intro-text: 2.4s;
 }
 
 @media (max-width: 48em) {
   :root {
     --fold: 42px;
-    --curtain-delay: 0.55s;
-    --curtain-dur: 1.4s;
-    --voil-lag: 0.12s;
-    --voil-dur: 1.5s;
+    --curtain-delay: 0.6s;
   }
 
   .intro-play {
-    --intro-text: 1.1s;
+    --intro-text: 2.3s;
   }
+}
+
+/* Quem pula a abertura não espera o texto. */
+.intro-skip {
+  --intro-text: 0.12s;
 }
 
 /* ---------- Cortina ---------- */
@@ -76,8 +78,8 @@
   width: calc(50.5% + 12vw);
   will-change: translate, scale, transform;
   animation:
-    curtain-run var(--dur) var(--ease-fabric) var(--delay) both,
-    curtain-gather var(--dur) var(--ease-fabric) var(--delay) both,
+    curtain-run var(--dur) var(--ease-curtain) var(--delay) both,
+    curtain-gather var(--dur) var(--ease-curtain) var(--delay) both,
     curtain-sway var(--dur) ease-in-out var(--delay) both;
 }
 
