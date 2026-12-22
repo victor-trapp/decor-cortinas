@@ -1,6 +1,12 @@
+<div align="center">
+
 # Decor Cortinas
 
 **A arte de vestir espaços com excelência.**
+
+<img src="docs/demo.gif" alt="Gravação do site da Decor: a página inicial, a galeria de projetos com uma foto ampliada, o contato e o formulário de parceria" width="900">
+
+</div>
 
 Site da Decor, empresa de Orleans, Santa Catarina, que há 15 anos confecciona cortinas sob medida em fábrica própria. Atende desde projetos exclusivos até demandas de grande volume, unindo a capacidade de uma fábrica ao cuidado artesanal que cada cortina exige.
 
