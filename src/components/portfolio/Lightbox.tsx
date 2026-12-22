@@ -84,6 +84,22 @@ export function Lightbox({ listId, items }: { listId: string; items: LightboxIte
     >
       {item && (
         <div className="lightbox__inner">
+          <p className="lightbox__count num" aria-live="polite">
+            {(index ?? 0) + 1} de {count}
+          </p>
+          <button
+            type="button"
+            className="lightbox__button lightbox__close"
+            onClick={close}
+            autoFocus
+          >
+            <X aria-hidden="true" strokeWidth={1.5} />
+            <span className="visually-hidden">Fechar</span>
+          </button>
+          <button type="button" className="lightbox__button lightbox__prev" onClick={() => go(-1)}>
+            <ChevronLeft aria-hidden="true" strokeWidth={1.5} />
+            <span className="visually-hidden">Anterior</span>
+          </button>
           <div
             className="lightbox__stage"
             onTouchStart={(e) => {
@@ -109,25 +125,10 @@ export function Lightbox({ listId, items }: { listId: string; items: LightboxIte
               />
             </picture>
           </div>
-          <div className="lightbox__bar">
-            <p className="lightbox__count num" aria-live="polite">
-              {(index ?? 0) + 1} de {count}
-            </p>
-            <div className="lightbox__controls">
-              <button type="button" className="lightbox__button" onClick={() => go(-1)}>
-                <ChevronLeft aria-hidden="true" strokeWidth={1.5} />
-                <span className="visually-hidden">Anterior</span>
-              </button>
-              <button type="button" className="lightbox__button" onClick={() => go(1)}>
-                <ChevronRight aria-hidden="true" strokeWidth={1.5} />
-                <span className="visually-hidden">Próxima</span>
-              </button>
-              <button type="button" className="lightbox__button" onClick={close} autoFocus>
-                <X aria-hidden="true" strokeWidth={1.5} />
-                <span className="visually-hidden">Fechar</span>
-              </button>
-            </div>
-          </div>
+          <button type="button" className="lightbox__button lightbox__next" onClick={() => go(1)}>
+            <ChevronRight aria-hidden="true" strokeWidth={1.5} />
+            <span className="visually-hidden">Próxima</span>
+          </button>
         </div>
       )}
     </dialog>

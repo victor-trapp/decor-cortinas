@@ -442,6 +442,12 @@ test.describe('galeria', () => {
     const dialog = page.locator('dialog.lightbox');
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('.lightbox__count')).toHaveText(/^1 de \d+$/);
+    // A foto cabe inteira na tela, seja vertical ou horizontal.
+    const box = await dialog.locator('.lightbox__img').boundingBox();
+    const viewport = page.viewportSize();
+    expect(box && viewport).toBeTruthy();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(viewport!.height);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(viewport!.width);
     await page.keyboard.press('ArrowRight');
     await expect(dialog.locator('.lightbox__count')).toHaveText(/^2 de \d+$/);
     await page.keyboard.press('ArrowLeft');
