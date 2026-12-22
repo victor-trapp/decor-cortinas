@@ -65,6 +65,16 @@ export function SiteFooter() {
             © {year} {site.name}
           </p>
           <p>{site.tagline}</p>
+          <p>
+            Desenvolvido por Victor Antunes ·{' '}
+            <a
+              href="https://www.instagram.com/victorantunesdev/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              @victorantunesdev
+            </a>
+          </p>
         </div>
       </div>
     </footer>
