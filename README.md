@@ -1,89 +1,34 @@
-# Decor: site institucional
+# Decor Cortinas
 
-Site da Decor (Orleans, SC): cinco páginas em português, abertura animada "The Curtain Reveal", portfólio com tela cheia e formulário de parceria B2B.
+**A arte de vestir espaços com excelência.**
 
-Next.js 16 (App Router, exportação estática), React 19, TypeScript estrito, CSS com tokens, React Hook Form + Zod, Playwright.
+Site da Decor, empresa de Orleans, Santa Catarina, que há 15 anos confecciona cortinas sob medida em fábrica própria. Atende desde projetos exclusivos até demandas de grande volume, unindo a capacidade de uma fábrica ao cuidado artesanal que cada cortina exige.
 
-## Rodar localmente
+## Para sua casa
 
-Requer Node 20.9 ou mais novo.
+- **Cortinas sob medida**: tecidos, caimento e acabamentos pensados para cada ambiente.
+- **Persianas**: controle de luz, privacidade e conforto sem abrir mão da estética.
+- **Papéis de parede**: textura e personalidade, de pequenos detalhes a paredes de destaque.
+- **Higienização de cortinas**: cuidado de acordo com o tecido e a necessidade de cada peça.
 
-```bash
-npm install
-cp .env.example .env.local   # preencha o que já souber
-npm run dev                  # http://localhost:3000
-```
+## Para sua empresa
 
-As imagens otimizadas já estão em `public/images`. Só rode `npm run images` se mudar alguma foto (veja abaixo).
+A Decor fornece cortinas de tecido sob medida, prontas para instalação, para empresas do setor de interiores. O parceiro cuida do cliente, da medição e da instalação. A fábrica da Decor cuida da confecção.
 
-## Build de produção
+Pensado para lojas de decoração e acabamentos, revendas de persianas e papéis de parede, escritórios de arquitetura e interiores, empresas de projetos turnkey, automação residencial e showrooms de móveis e decoração.
 
-```bash
-npm run build    # gera o site estático em out/
-npm start        # serve out/ em http://localhost:3000 para conferir (serve.json manda o tipo certo para .avif)
-```
+A rede de parceiros está presente em Santa Catarina, Paraná e São Paulo.
 
-`out/` é HTML, CSS, JS e imagens: sobe em qualquer hospedagem estática.
+## O site
 
-## Verificações
+- **Início**: quem é a Decor, a fábrica, as soluções e alguns projetos.
+- **Para sua casa**: as soluções para clientes finais e como funciona o atendimento.
+- **Projetos**: galeria de ambientes vestidos pela Decor.
+- **Seja parceiro**: o modelo de fornecimento para empresas e o formulário de parceria, que envia as respostas pelo WhatsApp.
+- **Contato**: WhatsApp, Instagram e localização.
 
-```bash
-npm run typecheck   # TypeScript
-npm run lint        # ESLint
-npm test            # testes unitários (telefone, validação do formulário)
-npm run build
-npx playwright install chromium   # uma vez
-npm run test:e2e    # navegador: páginas, abertura, galeria, formulário, acessibilidade (axe), desktop e celular
-```
+## Contato
 
-`npm run check` roda typecheck, lint, testes unitários e build em sequência.
-
-## Configuração (`.env.local` ou variáveis da hospedagem)
-
-| Variável                      | Para quê                                                              | Sem ela                                                                     |
-| ----------------------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`        | URL canônica, sitemap, Open Graph                                     | sem URL canônica; sitemap sai com localhost                                 |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | troca o número dos botões de WhatsApp (só dígitos: 55 + DDD + número) | usa o número oficial, +55 (48) 99634-6051, definido em `src/config/site.ts` |
-
-São variáveis de build: depois de mudar, rode `npm run build` de novo.
-
-Demais dados da empresa (nome, cidade, Instagram, mensagens do WhatsApp, navegação) ficam em `src/config/site.ts`. Textos das páginas ficam em `src/content/*.ts`.
-
-### Formulário de parceria
-
-O botão abre uma conversa com o WhatsApp da empresa com as respostas já escritas (`partnerWhatsappHref` em `src/lib/partner-form.ts`). Quem preencheu ainda precisa tocar em enviar. O site não recebe nem guarda nada, e o número é o mesmo dos outros botões de WhatsApp.
-
-## Publicar
-
-Qualquer hospedagem estática. Exemplos:
-
-- **Vercel** ou **Netlify**: importe o repositório; build `npm run build`, pasta `out`. Cadastre as variáveis acima no painel.
-- **Hospedagem compartilhada (cPanel, Hostinger, Locaweb)**: rode `npm run build` e envie o conteúdo de `out/` para `public_html`. As rotas usam barra final (`/parceiros/index.html`), então funcionam sem regras de reescrita.
-- **Cache**: `/_next/static/*` e `/images/*` podem ter cache longo (`max-age=31536000, immutable`); as páginas HTML, cache curto.
-
-## Fotos e portfólio
-
-Os originais ficam em `PROJETOS/` (fotos) e `LOGO DECOR/` (marca), **fora do Git** por causa do tamanho. O site usa as versões geradas em `public/images` (AVIF e WebP em até seis larguras), que estão no repositório, então o build não precisa dos originais. Para rodar `npm run images` num clone novo, copie antes essas duas pastas para a raiz.
-
-**Trocar ou adicionar uma foto:**
-
-1. Coloque o arquivo em `PROJETOS/`.
-2. Cadastre em `src/content/media-sources.json`: `id` (curto, sem espaços), `src`, `alt` (descreva o que se vê, em português) e, se quiser, `position` (ponto focal, ex.: `"60% 40%"`).
-3. Rode `npm run images` (gera só o que falta; `npm run images -- --force` regera tudo).
-4. Use o `id` onde quiser: no portfólio (`src/content/portfolio.ts`) ou nas páginas (`src/content/*.ts`).
-
-**Portfólio:** a ordem de `src/content/portfolio.ts` é a ordem da galeria; o layout editorial (linhas 7+5, 4+4+4, 5+7) é calculado sozinho. As fotos aparecem sem legenda.
-
-**Mapa:** os contornos vêm das malhas do IBGE. Para regerar: baixe os GeoJSON (ver comentário em `scripts/build-map.mjs`) e rode `node scripts/build-map.mjs <pasta>`.
-
-## Documentação
-
-- `docs/PROJECT_REQUIREMENTS.md`: o que o briefing pede, o que foi verificado e **a lista de informações que faltam**.
-- `docs/DESIGN_SYSTEM.md`: cores, tipografia, grade, movimento e a abertura.
-- `docs/TEST_RESULTS.md`: resultados de testes, acessibilidade e desempenho.
-
-## Antes de publicar
-
-1. Aviso de privacidade do formulário de parceria aprovado.
-2. Domínio de produção.
-3. Confirmação de que todas as fotos de `PROJETOS/` são obras entregues pela Decor (ver `docs/PROJECT_REQUIREMENTS.md` § 7).
+- WhatsApp: [+55 (48) 99634-6051](https://wa.me/5548996346051)
+- Instagram: [@decorcortinas\_](https://www.instagram.com/decorcortinas_/)
+- Orleans, Santa Catarina
